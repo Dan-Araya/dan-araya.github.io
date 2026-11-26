@@ -1,4 +1,4 @@
-import { escenas, sembrar, DT } from "./escenas.js";
+import { CODIGO_INICIAL, sembrar, DT } from "./vortices.js";
 import { Cielo } from "./cielo.js";
 import { icono } from "./iconos.js";
 
@@ -23,8 +23,7 @@ $("particula").max = cantidad - 1;
 $("lote").textContent = $("cuenta").textContent = numero(cantidad, 0);
 $("delta").textContent = numero(DT * 1000, 2) + " ms";
 
-let escena = "galaxia",
-  aplicado = "",
+let aplicado = "",
   version = 0,
   paso = 0,
   datos,
@@ -119,9 +118,6 @@ function controles() {
   $("aplicar").disabled = preparando || !worker;
   $("restaurar").disabled = preparando || !worker;
   $("reinicio").disabled = preparando || !worker;
-  document
-    .querySelectorAll("[data-escena]")
-    .forEach((b) => (b.disabled = preparando));
   $("version").textContent = version ? "Código v" + version : "Código —";
   edicion();
 }
@@ -249,7 +245,7 @@ async function aplicar(codigo) {
   panel();
 }
 async function iniciar({
-  codigo = escenas[escena].codigo,
+  codigo = CODIGO_INICIAL,
   reproducirAlFinal = false,
   conservarTexto = false,
 } = {}) {
@@ -262,18 +258,11 @@ async function iniciar({
   limpiarError();
   paso = 0;
   muestra = null;
-  datos = sembrar(escena, cantidad);
-  cielo.iniciar(escena, datos);
+  datos = sembrar(cantidad);
+  cielo.iniciar(datos);
   if (!conservarTexto) editor.value = codigo;
   resaltar();
   panel();
-  $("nombre").textContent = escenas[escena].nombre;
-  $("descripcion").textContent = escenas[escena].descripcion;
-  document
-    .querySelectorAll("[data-escena]")
-    .forEach((b) =>
-      b.setAttribute("aria-pressed", b.dataset.escena === escena),
-    );
   const anterior = aplicado,
     versionAnterior = version;
   aplicado = "";
@@ -345,7 +334,7 @@ editor.onkeydown = (e) => {
 };
 $("aplicar").onclick = () => aplicar(editor.value);
 $("restaurar").onclick = () => {
-  editor.value = escenas[escena].codigo;
+  editor.value = CODIGO_INICIAL;
   resaltar();
   aplicar(editor.value);
 };
@@ -359,12 +348,6 @@ $("particula").oninput = (e) => {
   if (Number.isInteger(n) && n >= 0 && n < cantidad) seleccionar(n);
 };
 $("particula").onblur = () => ($("particula").value = cielo.seleccion);
-for (const b of document.querySelectorAll("[data-escena]"))
-  b.onclick = () => {
-    if (b.dataset.escena === escena) return;
-    escena = b.dataset.escena;
-    iniciar({ reproducirAlFinal: marcha });
-  };
 $("ampliar").hidden = !document.fullscreenEnabled;
 $("ampliar").onclick = async () => {
   if (document.fullscreenElement) await document.exitFullscreen();

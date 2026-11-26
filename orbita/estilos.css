@@ -94,12 +94,6 @@ input {
   letter-spacing: -0.06em;
   font-weight: 695;
 }
-.seccion {
-  border-left: 1px solid #41434c;
-  padding-left: 22px;
-  color: #b6bac6;
-  font-size: 0.93rem;
-}
 .motor {
   display: flex;
   align-items: center;
@@ -172,28 +166,6 @@ main {
 .universo .barra {
   padding: 11px 17px;
 }
-.escenas {
-  display: flex;
-  background: #0f1218;
-  border: 1px solid #262b35;
-  border-radius: 7px;
-  padding: 3px;
-  gap: 1px;
-}
-.escenas button {
-  font-weight: 500;
-  font-size: 0.8rem;
-  padding: 0.32rem 0.78rem;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  border-radius: 4px;
-}
-.escenas [aria-pressed="true"] {
-  color: #ffd1b6;
-  background: #3c2d29;
-  box-shadow: inset 0 0 0 1px #664737;
-}
 .visor {
   position: relative;
   flex: 1;
@@ -218,20 +190,6 @@ main {
   left: clamp(18px, 2.3vw, 40px);
   pointer-events: none;
   text-shadow: 0 1px 10px #080b12;
-}
-.micro {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font: 0.68rem var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: #e8b496;
-}
-.trazo {
-  width: 18px;
-  height: 2px;
-  background: var(--peach);
 }
 .rotulo h2 {
   font-size: clamp(2.1rem, 3.3vw, 3.8rem);
@@ -695,19 +653,12 @@ th {
   .contenido {
     padding: 12px;
   }
-  .seccion {
-    font-size: 0.86rem;
-  }
 }
 @media (max-width: 780px) {
   .cabecera {
     height: 60px;
     padding: 0 14px;
     gap: 12px;
-  }
-  .seccion {
-    font-size: 0.8rem;
-    padding-left: 12px;
   }
   .motor {
     font-size: 0.72rem;
@@ -754,11 +705,9 @@ th {
   }
 }
 @media (max-width: 490px) {
-  .seccion {
-    display: none;
-  }
-  .escenas button {
-    padding: 0.3rem 0.55rem;
+  .marca strong {
+    font-size: 1.12rem;
+    letter-spacing: -0.035em;
   }
   .rotulo h2 {
     font-size: 2rem;
@@ -788,10 +737,6 @@ th {
   .pie-visor {
     bottom: 10px;
     left: 10px;
-  }
-  .cabecera .marca img {
-    width: 31px;
-    height: 31px;
   }
 }
 [hidden] {

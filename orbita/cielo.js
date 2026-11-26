@@ -1,4 +1,4 @@
-import { azarInicial } from "./escenas.js";
+import { azarInicial } from "./vortices.js";
 
 const paleta = [
   "255,190,122",
@@ -128,44 +128,17 @@ export class Cielo {
     const x = a[j],
       y = a[j + 1],
       s = this.escala;
-    if (this.escena === "galaxia")
-      return [
-        this.w * 0.51 + s * (0.955 * x + 0.185 * y),
-        this.h * 0.53 + s * (-0.297 * x + 0.595 * y),
-      ];
     return [this.w * 0.5 + s * x, this.h * 0.53 + s * y * 0.87];
   }
-  iniciar(escena, estado) {
+  iniciar(estado) {
     this.historia = [];
-    this.escena = escena;
     this.estado = estado;
     const azar = azarInicial(815);
     this.estilos = Array.from({ length: estado.length / 4 }, (_, i) => {
-      const r = Math.hypot(estado[4 * i], estado[4 * i + 1]),
-        u = azar(),
+      const u = azar(),
         v = azar();
-      let color;
-      if (escena === "galaxia") {
-        const radio = r + (v - 0.5) * 0.34;
-        color =
-          radio < 0.24
-            ? 0
-            : radio < 0.52
-              ? 1
-              : radio < 0.69
-                ? 2
-                : radio < 0.87
-                  ? 3
-                  : 4;
-        if (u > 0.87) color = 6;
-        else if (radio > 0.65 && u < 0.22) color = 5;
-      } else
-        color =
-          escena === "ondas"
-            ? [4, 5, 7, 3][i % 4]
-            : (estado[i * 4] < 0 ? [0, 1, 2] : [4, 5, 7])[i % 3];
       return {
-        color,
+        color: (estado[i * 4] < 0 ? [0, 1, 2] : [4, 5, 7])[i % 3],
         tam: 1.8 + 4.5 * u * u + (i % 69 === 0 ? 5 : 0),
         nube: 20 + v * 56,
       };

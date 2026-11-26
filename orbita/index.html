@@ -4,18 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d1016" />
-    <title>Órbita · Laboratorio de partículas</title>
-    <link rel="icon" href="marca.svg" type="image/svg+xml" />
+    <title>Visualizador de SpiderMonkey</title>
     <link rel="stylesheet" href="estilos.css" />
   </head>
   <body>
     <header class="cabecera">
       <div class="marca">
-        <img src="marca.svg" alt="" width="36" height="36" /><strong
-          >Órbita</strong
-        >
+        <strong>Visualizador de partículas</strong>
       </div>
-      <span class="seccion">Laboratorio de partículas</span>
       <div class="motor">
         <i data-icon="cpu"></i><span>SpiderMonkey <b>128 ESR</b></span
         ><small>WASM</small>
@@ -25,13 +21,6 @@
       <section class="universo bloque" aria-labelledby="universo-titulo">
         <div class="barra">
           <h1 id="universo-titulo"><i data-icon="orbit"></i>Universo</h1>
-          <div class="escenas" role="group" aria-label="Escena">
-            <button data-escena="galaxia" aria-pressed="true">Galaxia</button
-            ><button data-escena="ondas" aria-pressed="false">Ondas</button
-            ><button data-escena="vortices" aria-pressed="false">
-              Vórtices
-            </button>
-          </div>
         </div>
         <div class="visor" id="visor">
           <canvas
@@ -39,9 +28,8 @@
             aria-label="Simulación de partículas. Tocá una para inspeccionarla."
           ></canvas>
           <div class="rotulo">
-            <div class="micro"><span class="trazo"></span> Escena activa</div>
-            <h2 id="nombre">Galaxia</h2>
-            <p id="descripcion"></p>
+            <h2>Vórtices</h2>
+            <p>Dos centros de fuerza desvían el flujo.</p>
           </div>
           <button
             id="ampliar"
@@ -132,11 +120,10 @@
             </p>
             <p>
               Aplicar y restaurar pausan y conservan las partículas. Reiniciar
-              vuelve a la semilla con el código aplicado. Cambiar de escena
-              carga su ejemplo desde el paso cero.
+              vuelve a la semilla con el código aplicado.
             </p>
             <p>
-              <a href="fuentes.zip">Descargar código fuente de Órbita</a>
+              <a href="fuentes.zip">Descargar el código del visualizador</a>
               · <a href="https://github.com/Dan-Araya/mozjs128-wasm">Código del motor</a>
             </p>
             <button popovertarget="ayuda" popovertargetaction="hide">
