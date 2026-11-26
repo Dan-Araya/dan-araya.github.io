@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1016" />
+    <title>Órbita · Laboratorio de partículas</title>
+    <link rel="icon" href="marca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="marca">
+        <img src="marca.svg" alt="" width="36" height="36" /><strong
+          >Órbita</strong
+        >
+      </div>
+      <span class="seccion">Laboratorio de partículas</span>
+      <div class="motor">
+        <i data-icon="cpu"></i><span>SpiderMonkey <b>128 ESR</b></span
+        ><small>WASM</small>
+      </div>
+    </header>
+    <main id="laboratorio">
+      <section class="universo bloque" aria-labelledby="universo-titulo">
+        <div class="barra">
+          <h1 id="universo-titulo"><i data-icon="orbit"></i>Universo</h1>
+          <div class="escenas" role="group" aria-label="Escena">
+            <button data-escena="galaxia" aria-pressed="true">Galaxia</button
+            ><button data-escena="ondas" aria-pressed="false">Ondas</button
+            ><button data-escena="vortices" aria-pressed="false">
+              Vórtices
+            </button>
+          </div>
+        </div>
+        <div class="visor" id="visor">
+          <canvas
+            id="cielo"
+            aria-label="Simulación de partículas. Tocá una para inspeccionarla."
+          ></canvas>
+          <div class="rotulo">
+            <div class="micro"><span class="trazo"></span> Escena activa</div>
+            <h2 id="nombre">Galaxia</h2>
+            <p id="descripcion"></p>
+          </div>
+          <button
+            id="ampliar"
+            class="flotante icono"
+            title="Ampliar universo"
+            aria-label="Ampliar universo"
+          >
+            <i data-icon="expand"></i>
+          </button>
+          <div class="pie-visor">
+            <span
+              ><i data-icon="particles"></i
+              ><b id="cuenta">—</b> partículas</span
+            ><span><i data-icon="clock"></i><b id="reloj">0,000 s</b></span>
+          </div>
+        </div>
+        <div class="transporte">
+          <button id="marcha" class="principal"></button
+          ><button id="paso"><i data-icon="step"></i>Un paso</button
+          ><button
+            id="reinicio"
+            title="Volver a la semilla con el código aplicado"
+          >
+            <i data-icon="reset"></i>Reiniciar</button
+          ><span class="semilla">Semilla <b>128</b></span>
+        </div>
+        <div class="ajustes">
+          <div>
+            <label for="ritmo">Ritmo de movimiento</label
+            ><output id="ritmoValor" for="ritmo"></output
+            ><input
+              type="range"
+              id="ritmo"
+              min="0"
+              max="2"
+              step=".05"
+              value="1"
+            />
+          </div>
+          <div>
+            <label for="estela">Longitud de estela</label
+            ><output id="estelaValor" for="estela"></output
+            ><input type="range" id="estela" min="0" max="8" value="5" />
+          </div>
+        </div>
+      </section>
+      <div
+        class="separador vertical"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Ancho del universo"
+        aria-valuemin="48"
+        aria-valuemax="74"
+        aria-valuenow="66"
+        tabindex="0"
+      ></div>
+      <aside id="lateral">
+        <section class="editor bloque" aria-labelledby="editor-titulo">
+          <div class="barra">
+            <h2 id="editor-titulo"><i data-icon="code"></i>Editor de código</h2>
+            <span class="lenguaje">JavaScript</span>
+          </div>
+          <div class="archivo">
+            <span><i data-icon="file"></i>movimiento.js</span>
+            <div class="archivo-info">
+              <small id="cambios"></small
+              ><button
+                popovertarget="ayuda"
+                aria-label="Consultar la API de movimiento"
+              >
+                API
+              </button>
+            </div>
+          </div>
+          <div popover id="ayuda">
+            <h3>Función de movimiento</h3>
+            <code>mover(p, t, dt, ritmo) → [vx, vy]</code>
+            <p>
+              <b>p</b> contiene el índice <code>id</code>, la posición
+              <code>x, y</code> y la velocidad <code>vx, vy</code>. <b>t</b> es
+              el tiempo al inicio del paso, en segundos. <b>dt</b> vale 1/30 s.
+              <b>ritmo</b> toma el valor del control de movimiento.
+            </p>
+            <p>
+              Devolvé dos velocidades en unidades por segundo. SpiderMonkey
+              avanza cada posición con <code>x + vx × dt</code> e
+              <code>y + vy × dt</code>.
+            </p>
+            <p>
+              Aplicar y restaurar pausan y conservan las partículas. Reiniciar
+              vuelve a la semilla con el código aplicado. Cambiar de escena
+              carga su ejemplo desde el paso cero.
+            </p>
+            <p>
+              <a href="fuentes.zip">Descargar código fuente de Órbita</a>
+              · <a href="https://github.com/Dan-Araya/mozjs128-wasm">Código del motor</a>
+            </p>
+            <button popovertarget="ayuda" popovertargetaction="hide">
+              Cerrar
+            </button>
+          </div>
+          <div class="area-codigo">
+            <div id="lineas" aria-hidden="true"></div>
+            <div class="fuente">
+              <pre id="tinta" aria-hidden="true"></pre>
+              <textarea
+                id="codigo"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                maxlength="16000"
+                wrap="off"
+                aria-label="Función de movimiento en JavaScript"
+              ></textarea>
+            </div>
+          </div>
+          <div class="acciones">
+            <button
+              id="aplicar"
+              class="acento"
+              title="Aplicar y pausar conservando las partículas (Ctrl+Enter)"
+            >
+              <i data-icon="play"></i>Aplicar código</button
+            ><button
+              id="restaurar"
+              title="Aplicar el ejemplo conservando las partículas"
+            >
+              <i data-icon="restore"></i>Restaurar
+            </button>
+          </div>
+        </section>
+        <div
+          class="separador horizontal"
+          role="separator"
+          aria-orientation="horizontal"
+          aria-label="Altura del editor"
+          aria-valuemin="27"
+          aria-valuemax="70"
+          aria-valuenow="39"
+          tabindex="0"
+        ></div>
+        <section class="ejecucion bloque" aria-labelledby="ejecucion-titulo">
+          <div class="barra">
+            <h2 id="ejecucion-titulo">
+              <i data-icon="pulse"></i>Ejecución en SpiderMonkey
+            </h2>
+          </div>
+          <div class="contenido">
+            <div class="estado-fila">
+              <span id="estado" role="status">Cargando</span
+              ><span id="version">Código —</span>
+            </div>
+            <div
+              class="flujo"
+              aria-label="Entrada, SpiderMonkey en WebAssembly, salida y renderizado"
+            >
+              <span>Entrada</span> › <strong>SM / wasm</strong> ›
+              <span>Salida</span> › <span>Dibujo</span>
+            </div>
+            <div id="fallo" hidden>
+              <strong id="tipoFallo"></strong>
+              <pre id="detalleFallo"></pre>
+              <button id="recuperar">Reintentar motor</button>
+            </div>
+            <div class="metricas">
+              <div><small>Lote</small><b id="lote">—</b></div>
+              <div><small>Paso</small><b id="idPaso">0000</b></div>
+              <div><small>Tiempo</small><b id="tiempo">0,000 s</b></div>
+              <div><small>Delta fijo</small><b id="delta">—</b></div>
+            </div>
+            <div class="inspeccion">
+              <h3>Inspección de partícula</h3>
+              <label class="selector"
+                ><span>#</span
+                ><input
+                  id="particula"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value="0"
+                  aria-label="Índice de partícula"
+              /></label>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Campo</th>
+                  <th><span class="punto entrada"></span>Entrada</th>
+                  <th><span class="punto salida"></span>Salida</th>
+                </tr>
+              </thead>
+              <tbody id="muestra"></tbody>
+            </table>
+            <p class="nota" id="contexto">
+              Avanzá un paso para comparar la entrada y la salida.
+            </p>
+          </div>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
