@@ -356,7 +356,7 @@ $("ampliar").onclick = async () => {
 document.addEventListener("fullscreenchange", () => {
   $("ampliar").title = $("ampliar").ariaLabel = document.fullscreenElement
     ? "Salir de pantalla completa"
-    : "Ampliar universo";
+    : "Ampliar";
 });
 reducido.addEventListener("change", () => {
   if (reducido.matches) parar();
