@@ -145,7 +145,7 @@ function panel() {
       tiempo(paso - 1) +
       " · ritmo " +
       numero(muestra.ritmo, 2)
-    : "Avanzá un paso para comparar la entrada y la salida.";
+    : "—";
   ultimoPanel = performance.now();
 }
 function parar() {

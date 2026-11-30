@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d1016" />
-    <title>Visualizador de SpiderMonkey</title>
+    <title>moz128test</title>
     <link rel="stylesheet" href="estilos.css" />
   </head>
   <body>
     <header class="cabecera">
       <div class="marca">
-        <strong>Visualizador de partículas</strong>
+        <strong>moz128test</strong>
       </div>
       <div class="motor">
         <i data-icon="cpu"></i><span>SpiderMonkey <b>128 ESR</b></span
@@ -29,7 +29,6 @@
           ></canvas>
           <div class="rotulo">
             <h2>Vórtices</h2>
-            <p>Dos centros de fuerza desvían el flujo.</p>
           </div>
           <button
             id="ampliar"
@@ -51,7 +50,7 @@
           ><button id="paso"><i data-icon="step"></i>Un paso</button
           ><button
             id="reinicio"
-            title="Volver a la semilla con el código aplicado"
+            title="Volver a la semilla"
           >
             <i data-icon="reset"></i>Reiniciar</button
           ><span class="semilla">Semilla <b>128</b></span>
@@ -119,12 +118,8 @@
               <code>y + vy × dt</code>.
             </p>
             <p>
-              Aplicar y restaurar pausan y conservan las partículas. Reiniciar
-              vuelve a la semilla con el código aplicado.
-            </p>
-            <p>
-              <a href="fuentes.zip">Descargar el código del visualizador</a>
-              · <a href="https://github.com/Dan-Araya/mozjs128-wasm">Código del motor</a>
+              <a href="fuentes.zip">fuentes.zip</a>
+              · <a href="https://github.com/Dan-Araya/mozjs128-wasm">código ↗</a>
             </p>
             <button popovertarget="ayuda" popovertargetaction="hide">
               Cerrar
@@ -149,12 +144,12 @@
             <button
               id="aplicar"
               class="acento"
-              title="Aplicar y pausar conservando las partículas (Ctrl+Enter)"
+              title="Aplicar y pausar (Ctrl+Enter)"
             >
               <i data-icon="play"></i>Aplicar código</button
             ><button
               id="restaurar"
-              title="Aplicar el ejemplo conservando las partículas"
+              title="Aplicar el ejemplo"
             >
               <i data-icon="restore"></i>Restaurar
             </button>
@@ -222,9 +217,7 @@
               </thead>
               <tbody id="muestra"></tbody>
             </table>
-            <p class="nota" id="contexto">
-              Avanzá un paso para comparar la entrada y la salida.
-            </p>
+            <p class="nota" id="contexto"></p>
           </div>
         </section>
       </aside>
