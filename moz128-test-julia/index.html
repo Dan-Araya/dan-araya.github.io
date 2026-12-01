@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0f15" />
+    <title>moz128-test-julia</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="marca">
+        <strong>moz128-test-julia</strong>
+      </div>
+      <div class="motor">
+        <i data-icon="cpu"></i><span>SpiderMonkey <b>128 ESR</b></span
+        ><small>WASM</small>
+      </div>
+    </header>
+    <main id="laboratorio">
+      <section class="plano bloque" aria-label="Visor del campo">
+        <div class="barra">
+          <h1 id="campo-titulo">
+            <i data-icon="grid"></i>Campo escalar
+          </h1>
+          <span class="lenguaje" id="escala">—</span>
+        </div>
+        <div class="visor" id="visor">
+          <canvas
+            id="lienzo"
+            aria-label="Raster del campo sobre el plano complejo. Movete con el puntero para inspeccionar una muestra, con la rueda para acercar y arrastrando para desplazar."
+          ></canvas>
+          <button
+            id="ampliar"
+            class="flotante icono"
+            title="Ampliar"
+            aria-label="Ampliar"
+          >
+            <i data-icon="expand"></i>
+          </button>
+          <div class="pie-visor">
+            <span><i data-icon="grid"></i><b id="malla">—</b> muestras</span
+            ><span><i data-icon="pulse"></i><b id="coordenada">—</b></span
+            ><span>ventana <b id="ventana">—</b></span>
+          </div>
+        </div>
+        <div class="transporte">
+          <button id="marcha" class="principal"></button
+          ><button id="paso"><i data-icon="step"></i>Un paso</button
+          ><button id="reinicio" title="Volver al paso cero">
+            <i data-icon="reset"></i>Reiniciar</button
+          ><span class="semilla">Δt <b>1/30 s</b></span>
+        </div>
+        <div class="ajustes">
+          <div>
+            <label for="ritmo">Ritmo temporal</label
+            ><output id="ritmoValor" for="ritmo"></output
+            ><input
+              type="range"
+              id="ritmo"
+              min="0"
+              max="2"
+              step=".05"
+              value="1"
+            />
+          </div>
+          <div>
+            <label for="resolucion">Resolución</label
+            ><output id="muestraValor" for="resolucion"></output
+            ><select id="resolucion">
+              <option value="80x128">128 × 80</option>
+              <option value="100x160" selected>160 × 100</option>
+              <option value="150x240">240 × 150</option>
+            </select>
+          </div>
+          <div class="opcion">
+            <label for="curvas"
+              ><i data-icon="levels"></i>Curvas de nivel</label
+            ><input type="checkbox" id="curvas" checked />
+          </div>
+        </div>
+      </section>
+      <div
+        class="separador vertical"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Ancho del visor"
+        aria-valuemin="48"
+        aria-valuemax="74"
+        aria-valuenow="66"
+        tabindex="0"
+      ></div>
+      <aside id="lateral">
+        <section class="editor bloque" aria-labelledby="editor-titulo">
+          <div class="barra">
+            <h2 id="editor-titulo"><i data-icon="code"></i>Editor de código</h2>
+            <label class="selector-ejemplos"
+              ><span>Ejemplo</span
+              ><select id="presets" aria-label="Ejemplo de campo"></select
+            ></label>
+          </div>
+          <div class="archivo">
+            <span><i data-icon="file"></i>campo.js</span>
+            <div class="archivo-info">
+              <small id="cambios"></small
+              ><button
+                popovertarget="ayuda"
+                aria-label="Consultar la API del campo"
+              >
+                API
+              </button>
+            </div>
+          </div>
+          <div popover id="ayuda">
+            <h3>Función de campo</h3>
+            <code>campo(x, y, t, ritmo) → número en [0, 1]</code>
+            <p>
+              <b>x</b> e <b>y</b> son las coordenadas de la muestra en el plano
+              complejo. <b>t</b> es el tiempo en segundos, avanza 1/30 s por
+              paso. <b>ritmo</b> toma el valor del control de ritmo temporal.
+            </p>
+            <p>
+              Devolvé un número finito entre 0 y 1. SpiderMonkey evalúa la
+              función una vez por muestra: 16 000 llamadas por paso con la
+              resolución por defecto. El valor 1 se reserva para los puntos que
+              no escapan.
+            </p>
+            <p>
+              <a href="fuentes.zip">fuentes.zip</a>
+              · <a href="https://github.com/Dan-Araya/mozjs128-wasm">código ↗</a>
+            </p>
+            <button popovertarget="ayuda" popovertargetaction="hide">
+              Cerrar
+            </button>
+          </div>
+          <div class="area-codigo">
+            <div id="lineas" aria-hidden="true"></div>
+            <div class="fuente">
+              <pre id="tinta" aria-hidden="true"></pre>
+              <textarea
+                id="codigo"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                maxlength="16000"
+                wrap="off"
+                aria-label="Función de campo en JavaScript"
+              ></textarea>
+            </div>
+          </div>
+          <div class="acciones">
+            <button
+              id="aplicar"
+              class="acento"
+              title="Aplicar y pausar (Ctrl+Enter)"
+            >
+              <i data-icon="play"></i>Aplicar código</button
+            ><button id="restaurar" title="Aplicar el ejemplo">
+              <i data-icon="restore"></i>Restaurar
+            </button>
+          </div>
+        </section>
+        <div
+          class="separador horizontal"
+          role="separator"
+          aria-orientation="horizontal"
+          aria-label="Altura del editor"
+          aria-valuemin="27"
+          aria-valuemax="70"
+          aria-valuenow="39"
+          tabindex="0"
+        ></div>
+        <section class="ejecucion bloque" aria-labelledby="ejecucion-titulo">
+          <div class="barra">
+            <h2 id="ejecucion-titulo">
+              <i data-icon="pulse"></i>Telemetría de SpiderMonkey
+            </h2>
+          </div>
+          <div class="contenido">
+            <div class="estado-fila">
+              <span id="estado" role="status">Cargando</span
+              ><span id="version">Código —</span>
+            </div>
+            <div
+              class="flujo"
+              aria-label="Entrada, SpiderMonkey en WebAssembly, salida y renderizado"
+            >
+              <span>x, y</span> › <strong>SM / wasm</strong> ›
+              <span>f(x, y, t)</span> › <span>render</span>
+            </div>
+            <div id="fallo" hidden>
+              <strong id="tipoFallo"></strong>
+              <pre id="detalleFallo"></pre>
+              <button id="recuperar">Reintentar motor</button>
+            </div>
+            <div class="metricas">
+              <div><small>Compilar</small><b id="compilar">—</b></div>
+              <div><small>Evaluar</small><b id="evaluar">—</b></div>
+              <div><small>Arranque</small><b id="arranque">—</b></div>
+              <div><small>Memoria</small><b id="memoria">—</b></div>
+            </div>
+            <div class="metricas">
+              <div><small>Paso</small><b id="idPaso">0000</b></div>
+              <div><small>t</small><b id="tiempo">0,000 s</b></div>
+              <div><small>Muestras/s</small><b id="rendimiento">—</b></div>
+              <div><small>Fuera de rango</small><b id="fuera">—</b></div>
+            </div>
+            <div class="inspeccion">
+              <h3>Sonda</h3>
+              <label class="selector"
+                ><span>#
+                </span
+                ><input
+                  id="indice"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value="0"
+                  aria-label="Índice de la muestra"
+              /></label>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Campo</th>
+                  <th>Valor</th>
+                </tr>
+              </thead>
+              <tbody id="muestra"></tbody>
+            </table>
+            <p class="nota" id="contexto"></p>
+          </div>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
