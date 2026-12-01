@@ -40,12 +40,7 @@ self.onmessage = async ({ data }) => {
         throw new Error("Tamaño de lote incorrecto.");
       motor.HEAPF64.set(data.estado, offset);
       const t0 = performance.now();
-      const fallo = motor.ccall(
-        "avanzar",
-        "string",
-        ["number", "number"],
-        [data.t, data.ritmo],
-      );
+      const fallo = motor.ccall("avanzar", "string", ["number"], [data.t]);
       const ms = performance.now() - t0;
       if (fallo) throw new Error(fallo);
       const estado = motor.HEAPF64.slice(offset, offset + muestras * 4);

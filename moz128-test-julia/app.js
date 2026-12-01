@@ -13,10 +13,11 @@ const reducido = matchMedia("(prefers-reduced-motion: reduce)");
 const editor = $("codigo");
 const CAMPOS = ["x", "y", "|z|", "f(x, y, t)"];
 const entero = (n) => numero(n, 0);
+const FILAS = 100,
+  COLUMNAS = 160;
+const RETRASO_COMPILAR = 500;
 
-let filas_ = 100,
-  columnas_ = 160,
-  lote,
+let lote,
   valores,
   seleccion = 0,
   ejemplo = EJEMPLOS[0];
@@ -36,7 +37,6 @@ for (const el of document.querySelectorAll("[data-icon]"))
 $("muestra").innerHTML = CAMPOS.map(
   (c) => "<tr><td>" + c + "</td><td>—</td></tr>",
 ).join("");
-$("indice").max = filas_ * columnas_ - 1;
 $("presets").innerHTML = EJEMPLOS.map(
   (e) => '<option value="' + e.id + '">' + e.nombre + "</option>",
 ).join("");
@@ -48,22 +48,23 @@ let worker,
   pedido,
   enCurso = null,
   preparando = false,
+  compilando = false,
   marcha = false,
-  corrio = false,
   averia = false;
 let ultimoPanel = 0,
   siguiente = 0,
   frame = 0,
   estadoActual = "";
-let generacion = 0,
-  compilando = false;
+let generacion = 0;
 let msCompilar = null,
   msEvaluar = null,
   msArranque = null,
   memoria = null,
-  fuera = 0,
-  retraso = 0,
-  pendiente = false;
+  fuera = 0;
+let retraso = 0,
+  pendiente = false,
+  retrasoCompilar = 0,
+  compilarPendiente = null;
 
 /* --- enlace con el Worker ------------------------------------------------ */
 
@@ -116,39 +117,24 @@ function crearWorker() {
 
 /* --- malla --------------------------------------------------------------- */
 
-function configurarMalla(texto) {
-  const [f, c] = texto.split("x").map(Number);
-  filas_ = f;
-  columnas_ = c;
-  lienzo.filas = f;
-  lienzo.columnas = c;
-  lote = new Float64Array(f * c * 4);
-  valores = new Float64Array(f * c);
+function configurarMalla() {
+  lienzo.filas = FILAS;
+  lienzo.columnas = COLUMNAS;
+  lote = new Float64Array(FILAS * COLUMNAS * 4);
+  valores = new Float64Array(FILAS * COLUMNAS);
   lienzo.valores = valores;
   lienzo.muestrear(lote);
-  $("indice").max = f * c - 1;
-  seleccion = Math.floor(f / 2) * c + Math.floor(c / 2);
+  $("indice").max = FILAS * COLUMNAS - 1;
+  seleccion = Math.floor(FILAS / 2) * COLUMNAS + Math.floor(COLUMNAS / 2);
   lienzo.seleccion = seleccion;
   $("indice").value = seleccion;
-  $("malla").textContent = columnas_ + " × " + filas_;
-  $("muestraValor").textContent = entero(f * c);
-  medirVentana();
-}
-
-function medirVentana() {
-  if (!lienzo.w) return;
-  const r = lienzo.rect();
-  $("escala").textContent = "Δx " + numero(r.ancho / columnas_, 4);
-  $("ventana").textContent = numero(r.ancho, 3);
 }
 
 function geometriaCambiada() {
   lienzo.muestrear(lote);
-  medirVentana();
   lienzo.dibujar();
   if (marcha || preparando || averia || !worker) return;
-  // La imagen vieja queda en pantalla hasta que el motor reevalúe: el
-  // retardo es real y la telemetría lo muestra.
+  // Detenida: la imagen vieja queda hasta que el motor reevalúe.
   clearTimeout(retraso);
   retraso = setTimeout(() => pasoUnico({ avanzar: false }), 120);
 }
@@ -158,32 +144,19 @@ function geometriaCambiada() {
 function controles() {
   const estado = averia
     ? "Error"
-    : compilando
-      ? "Ejecutando"
-      : preparando
-        ? "Cargando"
-        : marcha || enCurso
-          ? "Ejecutando"
-          : corrio || reducido.matches
-            ? "Pausado"
-            : "Listo";
+    : preparando && !compilando
+      ? "Cargando"
+      : compilando || marcha || enCurso
+        ? "Ejecutando"
+        : "Pausado";
   if (estado !== estadoActual) {
     estadoActual = estado;
     $("estado").textContent = estado;
     $("estado").dataset.estado = estado.toLowerCase();
   }
-  const etiqueta = marcha ? "Pausar" : "Reanudar";
-  if ($("marcha").dataset.etiqueta !== etiqueta) {
-    $("marcha").dataset.etiqueta = etiqueta;
-    $("marcha").innerHTML = icono(marcha ? "pause" : "play") + etiqueta;
-  }
-  $("marcha").disabled = preparando || averia || (!marcha && Boolean(enCurso));
-  $("paso").disabled = preparando || averia || marcha || Boolean(enCurso);
-  $("aplicar").disabled = preparando || !worker;
-  $("restaurar").disabled = preparando || !worker;
   $("reinicio").disabled = preparando || !worker;
-  $("presets").disabled = preparando || averia;
-  $("resolucion").disabled = preparando || averia;
+  $("restaurar").disabled = preparando || !worker;
+  $("presets").disabled = preparando;
   $("version").textContent = version ? "Código v" + version : "Código —";
   edicion();
 }
@@ -195,36 +168,37 @@ function edicion() {
 function panel() {
   $("idPaso").textContent = String(paso).padStart(4, "0");
   $("tiempo").textContent = tiempo(paso * DT);
-  $("compilar").textContent = msCompilar == null ? "—" : numero(msCompilar, 1) + " ms";
-  $("evaluar").textContent = msEvaluar == null ? "—" : numero(msEvaluar, 1) + " ms";
-  $("arranque").textContent = msArranque == null ? "—" : numero(msArranque, 0) + " ms";
-  $("memoria").textContent = memoria == null ? "—" : numero(memoria / 1048576, 1) + " MB";
+  $("compilar").textContent =
+    msCompilar == null ? "—" : numero(msCompilar, 1) + " ms";
+  $("evaluar").textContent =
+    msEvaluar == null ? "—" : numero(msEvaluar, 1) + " ms";
+  $("arranque").textContent =
+    msArranque == null ? "—" : numero(msArranque, 0) + " ms";
+  $("memoria").textContent =
+    memoria == null ? "—" : numero(memoria / 1048576, 1) + " MB";
   $("rendimiento").textContent =
     msEvaluar == null
       ? "—"
-      : entero(Math.round((filas_ * columnas_) / (msEvaluar / 1000)));
+      : entero(Math.round((FILAS * COLUMNAS) / (msEvaluar / 1000)));
   $("fuera").textContent = entero(fuera);
   $("fuera").classList.toggle("mal", fuera > 0);
   const j = seleccion * 4;
   const x = lote[j],
     y = lote[j + 1],
     v = lote[j + 2];
-  $("coordenada").textContent = Number.isFinite(x)
-    ? numero(x, 3) + (y < 0 ? " − " : " + ") + numero(Math.abs(y), 3) + "i"
-    : "—";
-  const filasTabla = [x, y, Math.hypot(x, y), v];
-  Array.from($("muestra").rows).forEach((fila, k) => {
-    fila.cells[1].textContent = isNaN(filasTabla[k])
-      ? "—"
-      : numero(filasTabla[k], 6);
+  const fila = [x, y, Math.hypot(x, y), v];
+  Array.from($("muestra").rows).forEach((f, k) => {
+    f.cells[1].textContent = Number.isFinite(fila[k])
+      ? numero(fila[k], 6)
+      : "—";
   });
   $("contexto").textContent =
     "muestra " +
     seleccion +
     " · fila " +
-    Math.floor(seleccion / columnas_) +
+    Math.floor(seleccion / COLUMNAS) +
     " · columna " +
-    (seleccion % columnas_) +
+    (seleccion % COLUMNAS) +
     " · t " +
     tiempo(paso * DT) +
     (version ? " · código v" + version : "");
@@ -237,13 +211,17 @@ function parar() {
   panel();
   controles();
 }
-function fallar(titulo, error) {
-  averia = true;
-  parar();
+function mostrarError(titulo, error) {
   $("fallo").hidden = false;
   $("tipoFallo").textContent = titulo;
   $("detalleFallo").textContent = error.message;
   $("recuperar").hidden = Boolean(worker);
+}
+function fallar(titulo, error) {
+  // Sólo los fallos que matan al Worker detienen la animación.
+  averia = true;
+  parar();
+  mostrarError(titulo, error);
   $("recuperar").textContent = version
     ? "Recuperar con el ejemplo"
     : "Reintentar carga";
@@ -259,10 +237,9 @@ function limpiarError() {
 
 async function evaluar({ avanzar = false } = {}) {
   const id = generacion,
-    ritmo = Number($("ritmo").value),
     t = (paso + (avanzar ? 1 : 0)) * DT;
   try {
-    const respuesta = await rpc("paso", { estado: lote, t, ritmo });
+    const respuesta = await rpc("paso", { estado: lote, t });
     if (id !== generacion) return;
     lote = respuesta.estado;
     for (let k = 0; k < valores.length; k++) valores[k] = lote[k * 4 + 2];
@@ -286,6 +263,7 @@ function pasoUnico({ avanzar = true } = {}) {
   enCurso = evaluar({ avanzar }).finally(() => {
     if (id !== generacion) return;
     enCurso = null;
+    retomarCompilacion();
     if (pendiente && !marcha && !averia) {
       pendiente = false;
       pasoUnico({ avanzar: false });
@@ -298,6 +276,14 @@ function pasoUnico({ avanzar = true } = {}) {
   });
   if (!marcha) controles();
 }
+// Un texto que llegó mientras el Worker estaba ocupado se compila apenas
+// queda libre: sin esto, el cambio se perdía en silencio.
+function retomarCompilacion() {
+  if (!compilarPendiente) return;
+  const codigo = compilarPendiente;
+  compilarPendiente = null;
+  compilar(codigo);
+}
 function animar(ahora) {
   if (!marcha) return;
   if (!enCurso && ahora >= siguiente) {
@@ -308,41 +294,54 @@ function animar(ahora) {
 }
 function reproducir() {
   marcha = true;
-  corrio = true;
   siguiente = performance.now();
   controles();
   frame = requestAnimationFrame(animar);
 }
 
-/* --- motor --------------------------------------------------------------- */
+/* --- compilación en vivo -------------------------------------------------- */
 
-async function aplicar(codigo) {
-  if (preparando || !worker) return;
-  compilando = true;
-  preparando = true;
-  parar();
-  await enCurso;
-  if (!worker) {
-    compilando = false;
-    preparando = false;
-    controles();
+function programarCompilar() {
+  compilarPendiente = null;
+  clearTimeout(retrasoCompilar);
+  retrasoCompilar = setTimeout(() => compilar(editor.value), RETRASO_COMPILAR);
+}
+
+async function compilar(codigo) {
+  if (!worker) return;
+  if (preparando || enCurso) {
+    compilarPendiente = codigo;
     return;
   }
+  preparando = compilando = true;
+  controles();
+  let retomar = false;
   try {
-    const respuesta = await rpc("aplicar", { codigo });
-    msCompilar = respuesta.ms;
+    const r = await rpc("aplicar", { codigo });
+    msCompilar = r.ms;
+    const estabaAveriada = averia;
     aplicado = codigo;
     version++;
     limpiarError();
-    panel();
-    await evaluar();
+    // Un código que vuelve a compilar retoma la animación detenida por un
+    // error de ejecución.
+    retomar = estabaAveriada && !reducido.matches;
   } catch (error) {
-    fallar("Error al aplicar", error);
+    // El error se muestra, pero el motor sigue con el último código válido.
+    mostrarError("Error al aplicar", error);
   }
   compilando = false;
   preparando = false;
+  const pendiente = compilarPendiente;
+  compilarPendiente = null;
+  if (retomar) reproducir();
   controles();
+  panel();
+  if (pendiente) compilar(pendiente);
+  else if (!marcha && !averia) pasoUnico({ avanzar: false });
 }
+
+/* --- motor --------------------------------------------------------------- */
 
 async function iniciar({
   codigo = CODIGO_INICIAL,
@@ -351,15 +350,17 @@ async function iniciar({
 } = {}) {
   const id = ++generacion;
   marcha = false;
-  corrio = false;
   cancelAnimationFrame(frame);
   clearTimeout(retraso);
+  clearTimeout(retrasoCompilar);
+  compilarPendiente = null;
+  pendiente = false;
   desconectar(new Error("Se reinició el Worker."));
   enCurso = null;
   preparando = true;
+  compilando = false;
   limpiarError();
   paso = 0;
-  pendiente = false;
   msCompilar = msEvaluar = msArranque = null;
   memoria = null;
   fuera = 0;
@@ -373,7 +374,7 @@ async function iniciar({
   controles();
   try {
     crearWorker();
-    const r = await rpc("iniciar", { filas: filas_, columnas: columnas_ });
+    const r = await rpc("iniciar", { filas: FILAS, columnas: COLUMNAS });
     msArranque = r.ms;
     memoria = r.memoria;
     const a = await rpc("aplicar", { codigo });
@@ -382,8 +383,10 @@ async function iniciar({
     aplicado = codigo;
     version = versionAnterior ? versionAnterior : 1;
     preparando = false;
-    // Pintura inicial: evalúa en t = 0 sin avanzar el paso.
+    // Pintura inicial en t = 0, antes de arrancar el reloj.
     await evaluar();
+    if (id !== generacion) return;
+    if (!reducido.matches) reproducir();
   } catch (error) {
     if (id !== generacion) return;
     preparando = false;
@@ -392,6 +395,7 @@ async function iniciar({
   }
   panel();
   controles();
+  retomarCompilacion();
 }
 
 /* --- editor -------------------------------------------------------------- */
@@ -442,36 +446,32 @@ function elegir(id) {
   editor.value = e.codigo;
   resaltar();
   ventanaDe(e);
-  aplicar(e.codigo);
+  compilar(e.codigo);
 }
 
-editor.oninput = resaltar;
+editor.oninput = () => {
+  resaltar();
+  programarCompilar();
+};
 editor.onscroll = sincronizarScroll;
 editor.onkeydown = (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
     e.preventDefault();
-    aplicar(editor.value);
+    clearTimeout(retrasoCompilar);
+    compilar(editor.value);
   }
 };
-$("aplicar").onclick = () => aplicar(editor.value);
 $("restaurar").onclick = () => elegir(ejemplo.id);
 $("presets").onchange = (e) => elegir(e.target.value);
-$("paso").onclick = () => pasoUnico();
-$("marcha").onclick = () => (marcha ? parar() : reproducir());
-$("reinicio").onclick = () =>
-  iniciar({ codigo: aplicado, conservarTexto: true, mismaVersion: true });
+$("reinicio").onclick = () => {
+  paso = 0;
+  panel();
+  if (!marcha && !averia) pasoUnico({ avanzar: false });
+};
 $("recuperar").onclick = () => iniciar({ conservarTexto: true });
-$("resolucion").onchange = (e) => {
-  configurarMalla(e.target.value);
-  iniciar({ codigo: editor.value, conservarTexto: true, mismaVersion: true });
-};
-$("curvas").onchange = (e) => {
-  lienzo.curvas = e.target.checked;
-  lienzo.dibujar();
-};
 $("indice").oninput = (e) => {
   const n = e.target.valueAsNumber;
-  if (Number.isInteger(n) && n >= 0 && n < filas_ * columnas_) {
+  if (Number.isInteger(n) && n >= 0 && n < FILAS * COLUMNAS) {
     seleccion = n;
     panel();
     lienzo.dibujar();
@@ -490,14 +490,8 @@ document.addEventListener("fullscreenchange", () => {
 });
 reducido.addEventListener("change", () => {
   if (reducido.matches) parar();
+  else if (worker && !averia) reproducir();
 });
-$("ritmo").oninput = (e) => {
-  const v = Number(e.target.value);
-  e.target.style.setProperty("--relleno", (100 * v) / Number(e.target.max) + "%");
-  $("ritmoValor").textContent = numero(v, 2) + "×";
-  geometriaCambiada();
-};
-$("ritmo").oninput({ target: $("ritmo") });
 
 for (const barra of document.querySelectorAll(".separador")) {
   const vertical = barra.classList.contains("vertical"),
@@ -535,5 +529,5 @@ for (const barra of document.querySelectorAll(".separador")) {
   };
 }
 
-configurarMalla($("resolucion").value);
+configurarMalla();
 iniciar();

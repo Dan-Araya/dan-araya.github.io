@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0c0f15" />
     <title>moz128-test-julia</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="estilos.css" />
   </head>
   <body>
@@ -19,12 +20,6 @@
     </header>
     <main id="laboratorio">
       <section class="plano bloque" aria-label="Visor del campo">
-        <div class="barra">
-          <h1 id="campo-titulo">
-            <i data-icon="grid"></i>Campo escalar
-          </h1>
-          <span class="lenguaje" id="escala">—</span>
-        </div>
         <div class="visor" id="visor">
           <canvas
             id="lienzo"
@@ -38,46 +33,11 @@
           >
             <i data-icon="expand"></i>
           </button>
-          <div class="pie-visor">
-            <span><i data-icon="grid"></i><b id="malla">—</b> muestras</span
-            ><span><i data-icon="pulse"></i><b id="coordenada">—</b></span
-            ><span>ventana <b id="ventana">—</b></span>
-          </div>
         </div>
         <div class="transporte">
-          <button id="marcha" class="principal"></button
-          ><button id="paso"><i data-icon="step"></i>Un paso</button
-          ><button id="reinicio" title="Volver al paso cero">
+          <button id="reinicio" title="Volver al paso cero">
             <i data-icon="reset"></i>Reiniciar</button
-          ><span class="semilla">Δt <b>1/30 s</b></span>
-        </div>
-        <div class="ajustes">
-          <div>
-            <label for="ritmo">Ritmo temporal</label
-            ><output id="ritmoValor" for="ritmo"></output
-            ><input
-              type="range"
-              id="ritmo"
-              min="0"
-              max="2"
-              step=".05"
-              value="1"
-            />
-          </div>
-          <div>
-            <label for="resolucion">Resolución</label
-            ><output id="muestraValor" for="resolucion"></output
-            ><select id="resolucion">
-              <option value="80x128">128 × 80</option>
-              <option value="100x160" selected>160 × 100</option>
-              <option value="150x240">240 × 150</option>
-            </select>
-          </div>
-          <div class="opcion">
-            <label for="curvas"
-              ><i data-icon="levels"></i>Curvas de nivel</label
-            ><input type="checkbox" id="curvas" checked />
-          </div>
+          >
         </div>
       </section>
       <div
@@ -113,17 +73,17 @@
           </div>
           <div popover id="ayuda">
             <h3>Función de campo</h3>
-            <code>campo(x, y, t, ritmo) → número en [0, 1]</code>
+            <code>campo(x, y, t) → número en [0, 1]</code>
             <p>
               <b>x</b> e <b>y</b> son las coordenadas de la muestra en el plano
               complejo. <b>t</b> es el tiempo en segundos, avanza 1/30 s por
-              paso. <b>ritmo</b> toma el valor del control de ritmo temporal.
+              paso.
             </p>
             <p>
               Devolvé un número finito entre 0 y 1. SpiderMonkey evalúa la
-              función una vez por muestra: 16 000 llamadas por paso con la
-              resolución por defecto. El valor 1 se reserva para los puntos que
-              no escapan.
+              función una vez por muestra: 16 000 llamadas por paso. El valor 1
+              se reserva para los puntos que no escapan. El código se compila
+              solo, al dejar de escribir.
             </p>
             <p>
               <a href="fuentes.zip">fuentes.zip</a>
@@ -149,13 +109,7 @@
             </div>
           </div>
           <div class="acciones">
-            <button
-              id="aplicar"
-              class="acento"
-              title="Aplicar y pausar (Ctrl+Enter)"
-            >
-              <i data-icon="play"></i>Aplicar código</button
-            ><button id="restaurar" title="Aplicar el ejemplo">
+            <button id="restaurar" title="Volver al ejemplo">
               <i data-icon="restore"></i>Restaurar
             </button>
           </div>

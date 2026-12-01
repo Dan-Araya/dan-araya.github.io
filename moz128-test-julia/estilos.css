@@ -164,9 +164,6 @@ main {
   display: flex;
   flex-direction: column;
 }
-.plano .barra {
-  padding: 11px 17px;
-}
 .visor {
   position: relative;
   flex: 1;
@@ -196,36 +193,6 @@ main {
 .icono {
   padding: 7px;
 }
-.pie-visor {
-  display: flex;
-  position: absolute;
-  bottom: 38px;
-  left: 54px;
-  gap: 8px;
-  color: #b4bbca;
-  pointer-events: none;
-  flex-wrap: wrap;
-  max-width: calc(100% - 74px);
-}
-.pie-visor span {
-  font: 0.76rem var(--mono);
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  background: #10141ee6;
-  border: 1px solid #303542;
-  border-radius: 5px;
-  padding: 5px 8px;
-}
-.pie-visor svg {
-  width: 13px;
-  height: 13px;
-  color: #9ca2b6;
-}
-.pie-visor b {
-  color: #e1e1eb;
-  font-weight: 500;
-}
 .transporte,
 .acciones {
   display: flex;
@@ -233,98 +200,6 @@ main {
   gap: 8px;
   padding: 14px 16px;
   border-top: 1px solid var(--line);
-}
-.principal,
-.acento {
-  color: #0a0e15;
-  background: var(--acento);
-  border-color: var(--acento);
-  font-weight: 600;
-}
-.principal {
-  min-width: 99px;
-}
-.semilla {
-  margin-left: auto;
-  color: var(--soft);
-  font: 0.76rem var(--mono);
-}
-.semilla b {
-  color: #b9becc;
-  font-weight: 400;
-}
-.ajustes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  border-top: 1px solid var(--line);
-  padding: 16px 20px 17px;
-}
-.ajustes > div {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 10px;
-}
-.ajustes label {
-  font-size: 0.83rem;
-  color: #c2c6d0;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.ajustes label svg {
-  width: 15px;
-  height: 15px;
-  color: var(--soft);
-}
-.ajustes output {
-  font: 0.77rem var(--mono);
-  color: #b9c0cd;
-}
-.ajustes input[type="range"] {
-  grid-column: span 2;
-  margin: 0;
-  appearance: none;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(
-    to right,
-    var(--acento) var(--relleno),
-    #333844 var(--relleno)
-  );
-  cursor: pointer;
-}
-.ajustes input[type="range"]::-webkit-slider-thumb {
-  appearance: none;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--acento);
-}
-.ajustes input[type="range"]::-moz-range-thumb {
-  width: 11px;
-  height: 11px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--acento);
-}
-.ajustes select {
-  grid-column: span 2;
-  font: 0.78rem var(--mono);
-  color: var(--text);
-  background: var(--inset);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 5px 6px;
-  cursor: pointer;
-}
-.ajustes .opcion input {
-  grid-column: auto;
-  width: 15px;
-  height: 15px;
-  accent-color: var(--acento);
-  cursor: pointer;
 }
 #lateral {
   --alto: 39%;
@@ -685,9 +560,6 @@ th {
     display: block;
     padding: 12px;
   }
-  .plano .barra {
-    padding: 9px 12px;
-  }
   .visor {
     height: min(67vw, 460px);
     min-height: 260px;
@@ -705,16 +577,9 @@ th {
   .contenido {
     overflow: visible;
   }
-  .ajustes {
-    grid-template-columns: 1fr;
-    padding: 14px 15px 17px;
-  }
   .acciones,
   .transporte {
     padding: 11px;
-  }
-  .semilla {
-    font-size: 0.7rem;
   }
 }
 @media (max-width: 490px) {
@@ -722,24 +587,8 @@ th {
     font-size: 0.98rem;
     letter-spacing: -0.01em;
   }
-  .semilla {
-    display: none;
-  }
   .transporte {
     gap: 5px;
-  }
-  .ajustes {
-    gap: 15px;
-  }
-  .ajustes label {
-    font-size: 0.76rem;
-  }
-  .ajustes > div {
-    gap: 6px;
-  }
-  .pie-visor {
-    bottom: 20px;
-    left: 54px;
   }
 }
 [hidden] {
@@ -791,9 +640,6 @@ th {
   line-height: 1.6;
   color: #c8cbd4;
   margin: 12px 0;
-}
-.ajustes > div {
-  grid-template-rows: 1fr auto;
 }
 .selector-ejemplos {
   display: flex;

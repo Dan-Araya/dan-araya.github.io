@@ -9,10 +9,10 @@ export const EJEMPLOS = [
     id: "julia",
     nombre: "Julia animado",
     vista: { centroX: 0, centroY: 0, ancho: 3.2 },
-    codigo: `function campo(x, y, t, ritmo) {
-  // c recorre una circunferencia de radio 0,7885 a la velocidad del ritmo.
+    codigo: `function campo(x, y, t) {
+  // c recorre una circunferencia de radio 0,7885.
   // El arranque va en 2,4 rad: ahí el conjunto está conectado y se ve entero.
-  const a = 2.4 + 0.35 * ritmo * t;
+  const a = 2.4 + 0.35 * t;
   const cx = 0.7885 * Math.cos(a), cy = 0.7885 * Math.sin(a);
   const limite = 72;
   let zx = x, zy = y, i = 0;
@@ -34,7 +34,7 @@ export const EJEMPLOS = [
     id: "mandelbrot",
     nombre: "Mandelbrot",
     vista: { centroX: -0.7, centroY: 0, ancho: 3.2 },
-    codigo: `function campo(x, y, t, ritmo) {
+    codigo: `function campo(x, y, t) {
   // x e y son la constante c; z arranca en el origen.
   const limite = 80;
   let zx = 0, zy = 0, i = 0;
@@ -55,11 +55,11 @@ export const EJEMPLOS = [
     id: "interferencia",
     nombre: "Interferencia",
     vista: { centroX: 0, centroY: 0, ancho: 4 },
-    codigo: `function campo(x, y, t, ritmo) {
+    codigo: `function campo(x, y, t) {
   // Tres fuentes puntuales en fase; la suma se normaliza a [0, 1].
   const fuentes = [[-1.1, 0], [1.1, 0], [0, 0.85]];
   const onda = 9; // radianes por unidad de distancia
-  const fase = 6.283185307179586 * ritmo * t;
+  const fase = 6.283185307179586 * t;
   let s = 0;
   for (let k = 0; k < 3; k++) {
     const dx = x - fuentes[k][0], dy = y - fuentes[k][1];
@@ -72,10 +72,10 @@ export const EJEMPLOS = [
     id: "curvas",
     nombre: "Curvas de nivel",
     vista: { centroX: 0, centroY: 0, ancho: 4.4 },
-    codigo: `function campo(x, y, t, ritmo) {
+    codigo: `function campo(x, y, t) {
   // Onda circular amortiguada sobre una silla de montar.
   const r = Math.sqrt(x * x + y * y);
-  const anillo = Math.sin(6 * r - 3 * t * ritmo) * Math.exp(-0.35 * r);
+  const anillo = Math.sin(6 * r - 3 * t) * Math.exp(-0.35 * r);
   const silla = Math.sin(2 * x) * Math.cos(2 * y + 0.5 * t);
   return 0.5 + 0.25 * anillo + 0.25 * silla;
 }`,
