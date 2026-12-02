@@ -1,197 +1,110 @@
-(function () {
-    var hasAnimation = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
-    if (hasAnimation) gsap.registerPlugin(ScrollTrigger);
-    var linearQuery = window.matchMedia('(max-width: 1199px), (max-height: 640px), (prefers-reduced-motion: reduce)');
-    var sectionIds = ['hero', 'projects', 'experience', 'about', 'skills', 'educacion', 'contact'];
-    var observer;
-    var activeIndex = 0;
+(() => {
+    const output = document.querySelector('#terminal-output');
+    const files = Array.from(document.querySelectorAll('.nav__item'), (link) => ({
+        link,
+        name: link.dataset.file,
+        section: document.querySelector(link.hash)
+    }));
+    const home = files[0];
+    const projects = files.find((file) => file.link.hash === '#projects');
+    const currentNote = document.querySelector('#currentNote');
+    const status = document.querySelector('#sectionStatus');
+    const form = document.querySelector('#terminal-command');
+    const input = document.querySelector('#command');
+    const feedback = document.querySelector('#command-feedback');
+    const shortcut = document.querySelector('.shortcut');
+    const spanish = document.documentElement.lang === 'es';
+    const projectDirectory = spanish ? 'proyectos' : 'projects';
+    const messages = spanish ? {
+        help: 'ls · listar archivos | ls proyectos/ · ver proyectos | cat <archivo> · abrir un archivo | whoami · volver al inicio',
+        missing: 'Archivo desconocido. Usa ls para ver los nombres.',
+        unknown: 'Comando desconocido. Escribe help para ver los comandos.'
+    } : {
+        help: 'ls · list files | ls projects/ · view projects | cat <file> · open a file | whoami · return home',
+        missing: 'Unknown file. Use ls to see the filenames.',
+        unknown: 'Unknown command. Type help to see the commands.'
+    };
+    let activeFile;
 
-    function isLinear() { return linearQuery.matches || !hasAnimation; }
+    function showFile(file) {
+        activeFile = file;
+        for (const entry of files) {
+            entry.section.hidden = entry !== file;
+            if (entry === file) entry.link.setAttribute('aria-current', 'location');
+            else entry.link.removeAttribute('aria-current');
+        }
 
-    function setActive(index) {
-        activeIndex = index;
-        navItems.forEach(function (item, i) {
-            item.classList.toggle('is-active', i === index);
-            if (i === index) item.setAttribute('aria-current', 'location');
-            else item.removeAttribute('aria-current');
-        });
-        document.getElementById('currentNote').textContent = navItems[index].dataset.note;
-        document.getElementById('sectionStatus').textContent = '0' + (index + 1) + ' / 07';
+        currentNote.textContent = file.name;
+        status.textContent = `${files.indexOf(file) + 1}/${files.length}`;
+        output.scrollTop = 0;
     }
 
-    var canvas = document.getElementById('canvas');
-    var navItems = document.querySelectorAll('.nav__item');
-    var directionArrow = document.getElementById('directionArrow');
-    var sectionNames = ['hero', 'projects', 'experience', 'about', 'skills', 'blog', 'contact'];
-    var sectionProgress = [0, 1 / 6, 2 / 6, 3 / 6, 4 / 6, 5 / 6, 1.0];
-    var activated = {};
-    var gsapCtx;
+    function syncLocation() {
+        const hash = window.location.hash;
+        if (hash === '#terminal-output' && activeFile) return;
+        showFile(files.find((file) => file.link.hash === hash) || home);
+    }
 
-    function init() {
-        if (gsapCtx) gsapCtx.revert();
-        activated = {};
-        if (observer) observer.disconnect();
-        document.body.classList.toggle('linear-layout', !hasAnimation);
+    function openFile(file) {
+        if (file.link.hash !== window.location.hash) {
+            history.pushState(null, '', file.link.hash);
+        }
+        showFile(file);
+        output.focus();
+    }
 
-        if (isLinear()) {
-            initMobile();
+    document.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest('.nav__item, .workspace-brand, .skip-link');
+        if (!link) return;
+
+        event.preventDefault();
+        if (link.hash === '#terminal-output') {
+            output.focus();
+            return;
+        }
+        openFile(files.find((file) => file.link.hash === link.hash));
+    });
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const [command, argument, extra] = input.value.trim().toLowerCase().split(/\s+/);
+        if (!command) return;
+
+        input.value = '';
+        feedback.textContent = '';
+        if (command === 'whoami' && !argument) {
+            openFile(home);
+        } else if (command === 'ls' && !extra && argument?.replace(/\/$/, '') === projectDirectory) {
+            openFile(projects);
+        } else if (command === 'ls' && !argument) {
+            feedback.textContent = files.map((file) => file.name).join(' · ');
+        } else if (command === 'help' && !argument) {
+            feedback.textContent = messages.help;
+        } else if (command === 'cat' && !extra) {
+            const file = files.find((entry) => entry.name === argument || entry.name.replace(/\.md$/, '') === argument);
+            if (file) openFile(file);
+            else feedback.textContent = messages.missing;
         } else {
-            initDesktop();
+            feedback.textContent = messages.unknown;
         }
-    }
-
-    function initDesktop() {
-        gsapCtx = gsap.context(function () {
-            var vw = window.innerWidth;
-            var vh = window.innerHeight;
-
-            // Position canvas so Hero is visible
-            gsap.set(canvas, { x: 0, y: -3 * vh, visibility: 'visible' });
-
-            // Set initial animation states per direction of travel
-            gsap.set('.section--hero .animate-in',       { opacity: 0, y: 20 });
-            gsap.set('.section--projects .animate-in',   { opacity: 0, x: 20 });
-            gsap.set('.section--experience .animate-in', { opacity: 0, y: -20 });
-            gsap.set('.section--about .animate-in',      { opacity: 0, x: 20 });
-            gsap.set('.section--skills .animate-in',     { opacity: 0, y: -20 });
-            gsap.set('.section--blog .animate-in',       { opacity: 0, x: 20 });
-            gsap.set('.section--contact .animate-in',    { opacity: 0, y: -20 });
-
-            // Animate hero content in on load
-            gsap.to('.section--hero .animate-in', {
-                opacity: 1, y: 0,
-                duration: 0.8, stagger: 0.1, delay: 0.3,
-                ease: 'power2.out'
-            });
-            activated.hero = true;
-
-            // Build the zigzag path timeline
-            var tl = gsap.timeline();
-
-            // Segment 1: Hero → Projects (right)
-            tl.to(canvas, { x: -vw, ease: 'power2.inOut', duration: 1 });
-            // Segment 2: Projects → Experience (up)
-            tl.to(canvas, { y: -2 * vh, ease: 'power2.inOut', duration: 1 });
-            // Segment 3: Experience → About (right)
-            tl.to(canvas, { x: -2 * vw, ease: 'power2.inOut', duration: 1 });
-            // Segment 4: About → Skills (up)
-            tl.to(canvas, { y: -vh, ease: 'power2.inOut', duration: 1 });
-            // Segment 5: Skills → Blog (right)
-            tl.to(canvas, { x: -3 * vw, ease: 'power2.inOut', duration: 1 });
-            // Segment 6: Blog → Contact (up)
-            tl.to(canvas, { y: 0, ease: 'power2.inOut', duration: 1 });
-
-            ScrollTrigger.create({
-                animation: tl,
-                trigger: '.scroll-track',
-                start: 'top top',
-                end: 'bottom bottom',
-                scrub: 0.8,
-                onUpdate: function (self) {
-                    var p = self.progress;
-                    updateNav(p);
-                    updateArrow(p);
-                    checkActivation(p);
-                }
-            });
-        });
-    }
-
-    function initMobile() {
-        canvas.style.visibility = 'visible';
-        observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) setActive(sectionIds.indexOf(entry.target.id));
-            });
-        }, { rootMargin: '-25% 0px -50% 0px', threshold: 0 });
-        document.querySelectorAll('.section').forEach(function (section) { observer.observe(section); });
-    }
-
-    function updateNav(progress) {
-        var closest = 0;
-        var minDist = 2;
-        for (var i = 0; i < sectionProgress.length; i++) {
-            var d = Math.abs(progress - sectionProgress[i]);
-            if (d < minDist) {
-                minDist = d;
-                closest = i;
-            }
-        }
-        setActive(closest);
-    }
-
-    function updateArrow(progress) {
-        // 6 segmentos alternando derecha / arriba; el +0.01 gira la flecha justo antes del quiebre
-        var segment = Math.min(5, Math.floor((progress + 0.01) * 6));
-        var isVertical = segment % 2 === 1;
-        directionArrow.classList.toggle('point-up', isVertical);
-
-        // Fade out near the end
-        if (progress > 0.95) {
-            directionArrow.style.opacity = String(Math.max(0, 1 - (progress - 0.95) / 0.05));
-        } else {
-            directionArrow.style.opacity = '1';
-        }
-    }
-
-    function checkActivation(progress) {
-        for (var i = 0; i < sectionNames.length; i++) {
-            var name = sectionNames[i];
-            if (activated[name]) continue;
-            if (Math.abs(progress - sectionProgress[i]) < 0.1) {
-                activated[name] = true;
-                var sel = '.section--' + name + ' .animate-in';
-                gsap.to(sel, {
-                    opacity: 1, x: 0, y: 0,
-                    duration: 0.6, stagger: 0.1,
-                    ease: 'power2.out'
-                });
-            }
-        }
-    }
-
-    function navigate(index, behavior) {
-        if (isLinear()) {
-            document.getElementById(sectionIds[index]).scrollIntoView({ behavior: behavior, block: 'start' });
-        } else {
-            var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-            window.scrollTo({ top: sectionProgress[index] * maxScroll, behavior: behavior });
-        }
-        setActive(index);
-    }
-
-    navItems.forEach(function (item) {
-        item.addEventListener('click', function () {
-            var index = parseInt(item.dataset.index, 10);
-            history.replaceState(null, '', '#' + sectionIds[index]);
-            navigate(index, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
-        });
     });
 
-    window.addEventListener('hashchange', function () {
-        var index = sectionIds.indexOf(window.location.hash.slice(1));
-        if (index >= 0) navigate(index, 'auto');
+    document.addEventListener('keydown', (event) => {
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.isComposing) return;
+        if (event.altKey && event.code === 'Slash') {
+            event.preventDefault();
+            input.focus();
+        } else if (!event.altKey && event.key === 'Escape' && document.activeElement === input) {
+            feedback.textContent = '';
+            activeFile.link.focus();
+        }
     });
 
-    init();
-    setActive(0);
-    var initialIndex = sectionIds.indexOf(window.location.hash.slice(1));
-    if (initialIndex >= 0) requestAnimationFrame(function () { navigate(initialIndex, 'auto'); });
-
-    linearQuery.addEventListener('change', function () {
-        var index = activeIndex;
-        init();
-        navigate(index, 'auto');
-    });
-
-    // Debounced resize
-    var resizeTimer;
-    window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-            var index = activeIndex;
-            init();
-            navigate(index, 'auto');
-        }, 300);
-    });
+    window.addEventListener('hashchange', syncLocation);
+    document.body.classList.add('is-terminal');
+    form.hidden = false;
+    status.hidden = false;
+    shortcut.hidden = false;
+    syncLocation();
 })();

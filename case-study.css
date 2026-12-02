@@ -1,13 +1,33 @@
-.prose-page { max-width: 840px; margin: 0 auto; padding: 120px 24px 80px; }
-.prose-page__back { display: inline-block; margin-bottom: 48px; font-size: .8rem; color: var(--text-secondary); }
-.prose-page h1 { font-size: clamp(2rem, 3.5vw, 3.2rem); margin-bottom: 20px; }
-.prose-page h2 { font-size: 1.5rem; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-.prose-page p, .prose-page li { color: var(--text-secondary); font-size: 1rem; line-height: 1.8; }
-.prose-page p { margin-bottom: 20px; }
-.prose-page ul, .prose-page ol { padding-left: 24px; margin-bottom: 24px; }
-.prose-page li { margin-bottom: 12px; }
-.prose-page figure { margin: 32px 0; }
-.prose-page img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); }
-.prose-page figcaption { color: var(--muted); font-size: .75rem; margin-top: 10px; }
-.case-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 24px 0; font-size: .85rem; }
-@media (max-width: 600px) { .prose-page { padding: 100px 22px 60px; } .prose-page h2 { font-size: 1.25rem; } }
+.prose-page {
+    max-width: 92ch;
+    margin: 1rem auto;
+    padding: 1rem clamp(.85rem, 3vw, 2rem) 1.5rem;
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+    scroll-margin-top: 3rem;
+}
+
+.prose-page__back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-size: .875rem;
+}
+
+.prose-page h1, .prose-page h2 {
+    color: var(--accent);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: .4rem;
+}
+
+.prose-page h1 { font-size: 1.125rem; margin-bottom: 1rem; }
+.prose-page h2 { margin: 1.7rem 0 .75rem; }
+.prose-page h2::before { content: '## '; }
+.prose-page h3 { margin: 1.25rem 0 .5rem; color: var(--success); }
+
+.prose-page p, .prose-page ul, .prose-page ol { margin: 0 0 .85rem; }
+.prose-page ul, .prose-page ol { padding-left: 3ch; }
+.prose-page li + li { margin-top: .3rem; }
+.prose-page figure { margin: 1rem 0; }
+.prose-page img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); }
+.prose-page figcaption { color: var(--muted); font-size: .875rem; margin-top: .4rem; }
+.case-links { display: flex; flex-wrap: wrap; gap: .45rem 2ch; margin: 1rem 0; font-size: .875rem; }

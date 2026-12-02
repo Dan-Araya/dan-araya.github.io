@@ -3,122 +3,143 @@
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=dan">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <title>Dan Araya · Portfolio</title>
     <link rel="alternate" hreflang="es" href="index.html">
     <link rel="alternate" hreflang="en" href="en/index.html">
     <script src="language.js"></script>
+    <script src="theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=language">
+    <link rel="stylesheet" href="styles.css?v=themes">
 </head>
 <body class="portfolio-page">
-    <a class="skip-link" href="#hero">Ir al contenido</a>
-    <div class="workspace-header">
-        <a class="workspace-brand" href="#hero">◈ <span>DAN ARAYA</span></a>
-        <span class="workspace-path">~/portfolio/<span id="currentNote">inicio.md</span></span>
-        <a class="workspace-github" href="https://github.com/Dan-Araya" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a class="skip-link" href="#terminal-output">Ir al contenido</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="#hero">Dan Araya</a>
+        <span class="workspace-path">~/portfolio</span>
+        <a class="workspace-github" href="https://github.com/Dan-Araya" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="workspace-language" href="en/index.html?lang=en" hreflang="en" lang="en">English</a>
+    </header>
+
+    <div class="terminal-pane terminal-files">
+        <span class="pane-label" id="files-label">Archivos</span>
+        <nav class="nav" aria-labelledby="files-label">
+            <a class="nav__item" href="#hero" data-file="inicio.md" aria-current="location">inicio.md</a>
+            <a class="nav__item" href="#projects" data-file="proyectos.md">proyectos.md</a>
+            <a class="nav__item" href="#experience" data-file="experiencia.md">experiencia.md</a>
+            <a class="nav__item" href="#about" data-file="sobre-mi.md">sobre-mi.md</a>
+            <a class="nav__item" href="#skills" data-file="stack.md">stack.md</a>
+            <a class="nav__item" href="#educacion" data-file="educacion.md">educacion.md</a>
+            <a class="nav__item" href="#contact" data-file="contacto.md">contacto.md</a>
+        </nav>
     </div>
-    <div class="workspace-status"><span><i aria-hidden="true"></i> Disponible para trabajar</span><span id="sectionStatus">01 / 07</span><span>Coquimbo, Chile</span></div>
-    <!-- Scroll track creates vertical scroll distance for GSAP -->
-    <div class="scroll-track" aria-hidden="true"></div>
 
-    <!-- Fixed viewport with translateable canvas -->
-    <div class="viewport-container">
-        <div class="canvas" id="canvas">
-
-            <!-- Hero -->
+    <div class="terminal-pane terminal-reader">
+        <span class="pane-label">~/portfolio/<span id="currentNote">inicio.md</span></span>
+        <main id="terminal-output" tabindex="-1">
             <header class="section section--hero" id="hero">
                 <div class="section-inner">
-                    <div class="note-properties animate-in"><span>enfoque <b>nube · automatización · datos · machine learning</b></span></div>
-                    <p class="hero__prompt animate-in">dan@portfolio <span>~</span> $ whoami</p>
-                    <h1 class="hero__name animate-in">Dan Araya<span class="terminal-cursor" aria-hidden="true">_</span></h1>
-                    <h2 class="hero__tagline animate-in">Software Engineer</h2>
-                    <p class="hero__subtitle animate-in">Python · JavaScript · SQL · React · AWS<br>C/C++ · WebAssembly</p>
-                    <p class="hero__location animate-in">Coquimbo, Chile</p>
-                    <div class="hero__scroll-hint animate-in">
-                        <span>Explorar el workspace</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"/>
-                            <polyline points="12 5 19 12 12 19"/>
-                        </svg>
+                    <p class="shell-command"><span aria-hidden="true">$</span> whoami</p>
+                    <h1>Dan Araya</h1>
+                    <p class="hero-role">Software Engineer</p>
+                    <dl class="profile">
+                        <dt>ubicación</dt><dd>Coquimbo, Chile</dd>
+                        <dt>enfoque</dt><dd>Automatización · datos · machine learning · WebAssembly</dd>
+                        <dt>stack</dt><dd>Python · JavaScript · SQL · React · AWS · C/C++ · Rust · WebAssembly · herramientas agénticas de terminal</dd>
+                    </dl>
+                    <div class="project-index">
+                        <h2 class="shell-command"><span aria-hidden="true">$</span> ls proyectos/</h2>
+                        <ul>
+                            <li><a href="https://github.com/Dan-Araya/mozjs128-wasm">mozjs128-wasm</a><span>Port de SpiderMonkey 128 ESR a WebAssembly</span></li>
+                            <li><a href="terral.html">terral</a><span>Observatorio del Valle del Elqui</span></li>
+                            <li><a href="proyecto.html">btc-arbitraje</a><span>Pipeline de arbitraje de BTC</span></li>
+                        </ul>
                     </div>
                 </div>
             </header>
 
-            <!-- Projects -->
             <section class="section section--projects" id="projects">
                 <div class="section-inner">
-                    <h2 class="projects__heading animate-in">Proyectos</h2>
-                    <div class="projects__grid">
-                    <article class="project-card project-card--featured animate-in">
-                        <a class="project-card__preview" href="moz128-test-julia/" hreflang="es" aria-label="Abrir la demo interactiva">
-                            <img class="project-card__thumbnail" src="assets/moz128-test-julia.webp" alt="Conjunto de Julia con curvas de nivel junto a un editor JavaScript con líneas numeradas y resaltado de sintaxis, un monitor con tiempos de compilación y evaluación y una tabla de sonda" loading="lazy" width="1200" height="750">
-                        </a>
-                        <div class="project-card__body">
-                            <h3 class="project-card__title"><a href="moz128-test-julia/" hreflang="es">Campo escalar en SpiderMonkey WebAssembly</a></h3>
-                            <p class="project-card__description">Un campo sobre el plano complejo, evaluado muestra por muestra por el motor JavaScript de Firefox compilado a WebAssembly. Escribí la función, mirá el conjunto de Julia con escala viridis y curvas de nivel, y seguí en el monitor cuánto tardó el motor en compilarla y en evaluar las 16 000 muestras de cada paso.</p>
-                            <div class="project-card__tags">
-                                <span class="tag">WebAssembly</span>
-                                <span class="tag">C++</span>
-                                <span class="tag">Emscripten</span>
+                    <h2 class="projects__heading">Proyectos</h2>
+                    <div class="projects__list">
+                        <article class="project-card">
+                            <div class="project-card__body">
+                                <h3 class="project-card__title"><a href="https://github.com/Dan-Araya/mozjs128-wasm">Port de SpiderMonkey 128 ESR a WebAssembly</a></h3>
+                                <p class="project-card__description">Port experimental del motor JavaScript de Firefox a WebAssembly con Emscripten. Incluye 14 parches y un proceso de compilación reproducible. El mismo módulo se probó en Node.js y Chrome, donde ejecuta JavaScript en un solo hilo y sin JIT.</p>
+                                <p class="project-card__description">La demo del campo escalar usa el port en un Web Worker. Puedes editar la función que dibuja el conjunto de Julia y ver cuánto tarda el motor en compilarla y evaluarla.</p>
+                                <div class="project-card__tags">
+                                    <span class="tag">WebAssembly</span>
+                                    <span class="tag">C++</span>
+                                    <span class="tag">Rust</span>
+                                    <span class="tag">Emscripten</span>
+                                </div>
+                                <div class="project-card__links">
+                                    <a href="https://github.com/Dan-Araya/mozjs128-wasm" class="project-card__link" target="_blank" rel="noopener noreferrer">Repositorio y README</a>
+                                    <a href="moz128-test-julia/" hreflang="es" class="project-card__link">Abrir la demo del conjunto de Julia</a>
+                                </div>
                             </div>
-                            <div class="project-card__links">
-                                <a href="moz128-test-julia/" hreflang="es" class="project-card__link">Abrir la demo interactiva →</a>
-                                <a href="https://github.com/Dan-Araya/mozjs128-wasm" class="project-card__link" target="_blank" rel="noopener noreferrer">Código del motor en GitHub ↗</a>
+                            <details class="project-preview">
+                                <summary>Ver captura de la demo</summary>
+                                <a class="project-card__preview" href="moz128-test-julia/" hreflang="es" aria-label="Abrir la demo del conjunto de Julia">
+                                    <img class="project-card__thumbnail" src="assets/moz128-test-julia.webp" alt="Conjunto de Julia con curvas de nivel junto a un editor JavaScript con líneas numeradas y resaltado de sintaxis, un monitor con tiempos de compilación y evaluación y una tabla de sonda" loading="lazy" width="1200" height="750">
+                                </a>
+                            </details>
+                        </article>
+                        <article class="project-card">
+                            <div class="project-card__body">
+                                <h3 class="project-card__title"><a href="terral.html">Terral · Observatorio del Valle del Elqui</a></h3>
+                                <p class="project-card__description">Observatorio meteorológico experimental del Valle del Elqui. Utiliza registros de CEAZA para estimar el inicio del terral mediante modelos de regresión logística. Integra adquisición, validación y almacenamiento de datos con una aplicación web de consulta.</p>
+                                <div class="project-card__tags">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">SQLite</span>
+                                    <span class="tag">Regresión logística</span>
+                                    <span class="tag">JavaScript</span>
+                                </div>
+                                <div class="project-card__links">
+                                    <a href="terral.html" class="project-card__link">Leer el caso completo</a>
+                                    <a href="https://www.terral.live/" class="project-card__link" target="_blank" rel="noopener noreferrer">Ver observatorio</a>
+                                    <a href="https://github.com/Dan-Araya/terral" class="project-card__link" target="_blank" rel="noopener noreferrer">Código en GitHub</a>
+                                </div>
                             </div>
-                        </div>
-                    </article>
-                    <article class="project-card project-card--featured animate-in">
-                        <a class="project-card__preview" href="terral.html" aria-label="Leer el proyecto Terral">
-                            <img class="project-card__thumbnail" src="assets/terral-dashboard.jpg" alt="Dashboard de Terral con la estimación central completa y la evolución de la velocidad del viento" loading="lazy" width="1265" height="1096">
-                        </a>
-                        <div class="project-card__body">
-                            <h3 class="project-card__title"><a href="terral.html">Terral · Observatorio del Valle del Elqui</a></h3>
-                            <p class="project-card__description">Observatorio meteorológico experimental del Valle del Elqui. Utiliza registros de CEAZA para estimar el inicio del terral mediante modelos de regresión logística. Integra adquisición, validación y almacenamiento de datos con una aplicación web de consulta.</p>
-                            <div class="project-card__tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">SQLite</span>
-                                <span class="tag">Regresión logística</span>
-                                <span class="tag">JavaScript</span>
+                            <details class="project-preview">
+                                <summary>Ver captura</summary>
+                                <a class="project-card__preview" href="terral.html" aria-label="Leer el proyecto Terral">
+                                    <img class="project-card__thumbnail" src="assets/terral-dashboard.jpg" alt="Dashboard de Terral con la estimación central completa y la evolución de la velocidad del viento" loading="lazy" width="1265" height="1096">
+                                </a>
+                            </details>
+                        </article>
+                        <article class="project-card">
+                            <div class="project-card__body">
+                                <h3 class="project-card__title"><a href="proyecto.html">Pipeline de datos: Arbitraje de BTC</a></h3>
+                                <p class="project-card__description">Pipeline serverless en AWS que reconstruye nueve años de datos de arbitraje entre Buda.com y Binance. Procesa <strong>10,4 millones de velas</strong> y permite analizarlas mediante consultas SQL en Athena.</p>
+                                <div class="project-card__tags">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">AWS Lambda</span>
+                                    <span class="tag">Step Functions</span>
+                                    <span class="tag">Athena</span>
+                                    <span class="tag">Terraform</span>
+                                    <span class="tag">Parquet</span>
+                                </div>
+                                <a href="proyecto.html" class="project-card__link">Leer el caso completo</a>
                             </div>
-                            <div class="project-card__links">
-                                <a href="terral.html" class="project-card__link">Leer el caso completo →</a>
-                                <a href="https://www.terral.live/" class="project-card__link" target="_blank" rel="noopener noreferrer">Ver observatorio ↗</a>
-                                <a href="https://github.com/Dan-Araya/terral" class="project-card__link" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="project-card project-card--featured animate-in">
-                        <a class="project-card__preview" href="proyecto.html" aria-label="Ver el detalle del pipeline de BTC">
-                            <img class="project-card__thumbnail project-card__thumbnail--diagram" src="assets/btc-pipeline.svg" alt="Fuentes Buda.com, Binance y tipo de cambio; ingesta con Lambda y Step Functions; almacenamiento en S3 y Parquet; consultas SQL en Athena" loading="lazy" width="480" height="640">
-                        </a>
-                        <div class="project-card__body">
-                            <h3 class="project-card__title">Pipeline de datos: Arbitraje de BTC</h3>
-                            <p class="project-card__description">Pipeline serverless en AWS que reconstruye nueve años de datos de arbitraje entre Buda.com y Binance. Procesa <strong>10,4 millones de velas</strong> y permite analizarlas mediante consultas SQL en Athena.</p>
-                            <div class="project-card__tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">AWS Lambda</span>
-                                <span class="tag">Step Functions</span>
-                                <span class="tag">Athena</span>
-                                <span class="tag">Terraform</span>
-                                <span class="tag">Parquet</span>
-                            </div>
-                            <a href="proyecto.html" class="project-card__link">Leer el caso completo →</a>
-                        </div>
-                    </article>
+                            <details class="project-preview">
+                                <summary>Ver diagrama</summary>
+                                <a class="project-card__preview" href="proyecto.html" aria-label="Ver el detalle del pipeline de BTC">
+                                    <img class="project-card__thumbnail project-card__thumbnail--diagram" src="assets/btc-pipeline.svg" alt="Fuentes Buda.com, Binance y tipo de cambio; ingesta con Lambda y Step Functions; almacenamiento en S3 y Parquet; consultas SQL en Athena" loading="lazy" width="480" height="640">
+                                </a>
+                            </details>
+                        </article>
                     </div>
                 </div>
             </section>
 
-            <!-- Experiencia -->
             <section class="section section--experience" id="experience">
                 <div class="section-inner">
-                    <h2 class="experience__heading animate-in">Experiencia</h2>
+                    <h2 class="experience__heading">Experiencia</h2>
                     <div class="experience__list">
-                        <article class="experience-entry animate-in">
+                        <article class="experience-entry">
                             <div class="experience-entry__info">
                                 <h3 class="experience-entry__title">Software Developer · AI Automation</h3>
                                 <p class="experience-entry__company">Mindrift (Toloka) · Freelance · Remoto</p>
@@ -127,7 +148,7 @@
                             </div>
                             <span class="experience-entry__date">Mar 2026 a actualidad</span>
                         </article>
-                        <article class="experience-entry animate-in">
+                        <article class="experience-entry">
                             <div class="experience-entry__info">
                                 <h3 class="experience-entry__title">Co-founder &amp; Fullstack Developer</h3>
                                 <p class="experience-entry__company">Aspha · Proyecto Corfo Semilla Inicia</p>
@@ -135,7 +156,7 @@
                             </div>
                             <span class="experience-entry__date">Nov 2024 a Nov 2025</span>
                         </article>
-                        <article class="experience-entry animate-in">
+                        <article class="experience-entry">
                             <div class="experience-entry__info">
                                 <h3 class="experience-entry__title">Ejecutivo de Habilitación Digital</h3>
                                 <p class="experience-entry__company">IPS ChileAtiende</p>
@@ -143,7 +164,7 @@
                             </div>
                             <span class="experience-entry__date">Abr 2024 a Mar 2026</span>
                         </article>
-                        <article class="experience-entry animate-in">
+                        <article class="experience-entry">
                             <div class="experience-entry__info">
                                 <h3 class="experience-entry__title">Administrativo de Gestión · Automatización y datos</h3>
                                 <p class="experience-entry__company">Starco | Demarco · La Serena</p>
@@ -156,26 +177,24 @@
                 </div>
             </section>
 
-            <!-- About Me -->
             <section class="section section--about" id="about">
                 <div class="section-inner">
-                    <h2 class="about__heading animate-in">Sobre mí</h2>
+                    <h2 class="about__heading">Sobre mí</h2>
                     <div class="about__content">
                         <div class="about__bio">
-                            <p class="animate-in">Fue en 2023. Tenía un trabajo que consistía en extraer datos laborales, imágenes y geolocalización para armar informes diarios. Le contaba a un amigo que estudiaba informática lo que hacía y me dijo: "¿Y no has pensado automatizarlo con Python?". Me quedé mudo ante esa palabra de resonancia arcana. No sabía lo que era, así que me puse a investigar. Tras un par de videos y mis primeros "hola mundo", descubrí que era exactamente lo que necesitaba. Pronto hice unas automatizaciones que llevaron la contabilización de sobreproducción de residuos de ~250 mil a más de un millón de litros mensuales.</p>
-                            <p class="animate-in">Vinieron scripts para crear directorios, buscar strings en PDFs (<a href="https://github.com/Dan-Araya/pdf.extractor" target="_blank" rel="noopener">pdf.extractor</a>) y descargar datos con Selenium. Me motivé tanto que con dos amigos postulamos a un Fondo Semilla Inicia para dar acceso remoto a recursos computacionales, y ganamos la ejecución. Ahí aprendí que montar algo serio es mucho más difícil de lo que uno piensa. Aun así fue una experiencia enriquecedora: cerramos el programa con éxito y decidimos no continuar más allá de él.</p>
-                            <p class="animate-in">Hoy trabajo como desarrollador freelance en automatización asistida por IA, y en paralelo desarrollo Terral, un observatorio de meteorología experimental que utiliza machine learning para intentar predecir este particular fenómeno del Valle del Elqui. Junto al pipeline de arbitraje de BTC, es uno de mis proyectos principales. También tengo algunos otros proyectos menores, relacionados con Linux, WebAssembly e integración agéntica que puedes encontrar en mi <a href="https://github.com/Dan-Araya" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+                            <p>Fue en 2023. Tenía un trabajo que consistía en extraer datos laborales, imágenes y geolocalización para armar informes diarios. Le contaba a un amigo que estudiaba informática lo que hacía y me dijo: "¿Y no has pensado automatizarlo con Python?". Me quedé mudo ante esa palabra de resonancia arcana. No sabía lo que era, así que me puse a investigar. Tras un par de videos y mis primeros "hola mundo", descubrí que era exactamente lo que necesitaba. Pronto hice unas automatizaciones que llevaron la contabilización de sobreproducción de residuos de ~250 mil a más de un millón de litros mensuales.</p>
+                            <p>Vinieron scripts para crear directorios, buscar strings en PDFs (<a href="https://github.com/Dan-Araya/pdf.extractor" target="_blank" rel="noopener">pdf.extractor</a>) y descargar datos con Selenium. Me motivé tanto que con dos amigos postulamos a un Fondo Semilla Inicia para dar acceso remoto a recursos computacionales, y ganamos la ejecución. Ahí aprendí que montar algo serio es mucho más difícil de lo que uno piensa. Aun así fue una experiencia enriquecedora: cerramos el programa con éxito y decidimos no continuar más allá de él.</p>
+                            <p>Hoy trabajo como desarrollador freelance en automatización asistida por IA, y en paralelo desarrollo Terral, un observatorio de meteorología experimental que utiliza machine learning para intentar predecir este particular fenómeno del Valle del Elqui. Junto al pipeline de arbitraje de BTC, es uno de mis proyectos principales. También tengo algunos otros proyectos menores, relacionados con Linux, WebAssembly e integración agéntica que puedes encontrar en mi <a href="https://github.com/Dan-Araya" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Skills -->
             <section class="section section--skills" id="skills">
                 <div class="section-inner">
-                    <h2 class="skills__heading animate-in">Stack técnico</h2>
+                    <h2 class="skills__heading">Stack técnico</h2>
                     <div class="skills__categories">
-                        <div class="animate-in">
+                        <div>
                             <h3 class="skills__category-name">Lenguajes</h3>
                             <div class="skills__tags">
                                 <span class="skill-tag">Python</span>
@@ -187,7 +206,7 @@
                                 <span class="skill-tag">HCL (Terraform)</span>
                             </div>
                         </div>
-                        <div class="animate-in">
+                        <div>
                             <h3 class="skills__category-name">Data Engineering & Cloud</h3>
                             <div class="skills__tags">
                                 <span class="skill-tag">AWS Lambda</span>
@@ -204,7 +223,7 @@
                                 <span class="skill-tag">pyarrow</span>
                             </div>
                         </div>
-                        <div class="animate-in">
+                        <div>
                             <h3 class="skills__category-name">Automatización & IA</h3>
                             <div class="skills__tags">
                                 <span class="skill-tag">asyncio</span>
@@ -217,7 +236,7 @@
                                 <span class="skill-tag">Validación de LLMs</span>
                             </div>
                         </div>
-                        <div class="animate-in">
+                        <div>
                             <h3 class="skills__category-name">Frontend & Web</h3>
                             <div class="skills__tags">
                                 <span class="skill-tag">HTML</span>
@@ -228,74 +247,73 @@
                                 <span class="skill-tag">GSAP</span>
                             </div>
                         </div>
-                        <div class="animate-in">
-                            <h3 class="skills__category-name">Tooling</h3>
+                        <div>
+                            <h3 class="skills__category-name">Herramientas</h3>
                             <div class="skills__tags">
                                 <span class="skill-tag">Terraform</span>
                                 <span class="skill-tag">Docker</span>
                                 <span class="skill-tag">Git</span>
                                 <span class="skill-tag">GitHub</span>
+                                <span class="skill-tag">Herramientas agénticas de terminal</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Educación -->
             <section class="section section--blog" id="educacion">
                 <div class="section-inner">
-                    <h2 class="blog__heading animate-in">Educación y certificaciones</h2>
-                    <div class="education__grid">
-                        <article class="blog-entry animate-in">
+                    <h2 class="blog__heading">Educación y certificaciones</h2>
+                    <div class="education__list">
+                        <article class="blog-entry">
                             <div class="blog-entry__info">
                                 <h3 class="blog-entry__title">Ingeniería en Informática</h3>
                                 <p class="blog-entry__excerpt">Instituto Profesional IACC</p>
                             </div>
                             <span class="blog-entry__date">2024 a 2028</span>
                         </article>
-                        <article class="blog-entry animate-in">
+                        <article class="blog-entry">
                             <div class="blog-entry__info">
                                 <h3 class="blog-entry__title">Intro to Machine Learning</h3>
                                 <p class="blog-entry__excerpt">Kaggle</p>
                             </div>
                             <span class="blog-entry__date">Expedición: nov. de 2026</span>
-                            <a class="education__credential" href="https://www.kaggle.com/learn/certification/danaraya/intro-to-machine-learning" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a>
+                            <a class="education__credential" href="https://www.kaggle.com/learn/certification/danaraya/intro-to-machine-learning" target="_blank" rel="noopener noreferrer">Mostrar credencial</a>
                         </article>
-                        <article class="blog-entry animate-in">
+                        <article class="blog-entry">
                             <div class="blog-entry__info">
                                 <h3 class="blog-entry__title">Introduction to WebAssembly (LFD133)</h3>
                                 <p class="blog-entry__excerpt">The Linux Foundation</p>
                             </div>
                             <span class="blog-entry__date">Jul 2026</span>
-                            <a class="education__credential" href="https://ti-user-certificates.s3.amazonaws.com/e0df7fbf-a057-42af-8a1f-590912be5460/229825ea-5fd2-40f0-bde0-048f9193a4be-dan-araya-2b11a802-ff8c-47dd-8b1b-c18a30dce0b1-certificate.pdf" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a>
+                            <a class="education__credential" href="https://ti-user-certificates.s3.amazonaws.com/e0df7fbf-a057-42af-8a1f-590912be5460/229825ea-5fd2-40f0-bde0-048f9193a4be-dan-araya-2b11a802-ff8c-47dd-8b1b-c18a30dce0b1-certificate.pdf" target="_blank" rel="noopener noreferrer">Mostrar credencial</a>
                         </article>
-                        <article class="blog-entry animate-in">
+                        <article class="blog-entry">
                             <div class="blog-entry__info">
                                 <h3 class="blog-entry__title">Google Cybersecurity Specialization</h3>
                                 <p class="blog-entry__excerpt">Google</p>
                             </div>
                             <span class="blog-entry__date">Oct 2025</span>
-                            <a class="education__credential" href="https://www.coursera.org/account/accomplishments/specialization/1ZBACF1JY1D1" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a>
+                            <a class="education__credential" href="https://www.coursera.org/account/accomplishments/specialization/1ZBACF1JY1D1" target="_blank" rel="noopener noreferrer">Mostrar credencial</a>
                         </article>
-                        <article class="blog-entry animate-in">
+                        <article class="blog-entry">
                             <div class="blog-entry__info">
                                 <h3 class="blog-entry__title">Introduction to Cybersecurity</h3>
                                 <p class="blog-entry__excerpt">Cisco</p>
                             </div>
                             <span class="blog-entry__date">May 2024</span>
-                            <a class="education__credential" href="https://www.credly.com/badges/f0f9b1ff-5d72-484d-918b-3c98faab8e9e/linked_in_profile" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a>
+                            <a class="education__credential" href="https://www.credly.com/badges/f0f9b1ff-5d72-484d-918b-3c98faab8e9e/linked_in_profile" target="_blank" rel="noopener noreferrer">Mostrar credencial</a>
                         </article>
                     </div>
                 </div>
             </section>
 
-            <!-- Contact -->
             <footer class="section section--contact" id="contact">
                 <div class="section-inner">
-                    <h2 class="contact__heading animate-in">Contacto</h2>
-                    <p class="contact__closing animate-in">Abierto a oportunidades en ingeniería de software, automatización y datos. Presencial en la Región de Coquimbo, híbrido o remoto.</p>
+                    <h2 class="contact__heading">Contacto</h2>
+                    <p class="contact__closing">Abierto a oportunidades en ingeniería de software, automatización y datos. Presencial en la Región de Coquimbo, híbrido o remoto.</p>
                     <div class="contact__layout">
-                        <form class="contact__form animate-in" id="contactForm" action="https://formsubmit.co/dan.araya.wk@gmail.com" method="POST" aria-label="Formulario de contacto">
+                        <form class="contact__form" id="contactForm" action="https://formsubmit.co/dan.araya.wk@gmail.com" method="POST" aria-label="Formulario de contacto">
                             <input type="hidden" name="_subject" value="Nuevo mensaje desde el portfolio">
                             <input type="text" name="_honey" class="contact__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
                             <div class="contact__fields">
@@ -312,59 +330,48 @@
                                 <label for="contactMessage">Mensaje</label>
                                 <textarea id="contactMessage" name="message" rows="5" maxlength="5000" required></textarea>
                             </div>
-                            <button class="contact__submit" type="submit">Enviar mensaje ↗</button>
+                            <button class="contact__submit" type="submit">Enviar mensaje</button>
                         </form>
-                        <div class="contact__links animate-in">
+                        <div class="contact__links">
                             <a href="mailto:dan.araya.wk@gmail.com" class="contact__link">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                                    <polyline points="22 4 12 13 2 4"/>
-                                </svg>
                                 <span class="contact__email-text">dan.araya.wk@gmail.com</span>
                             </a>
                             <a href="https://github.com/Dan-Araya" class="contact__link" target="_blank" rel="noopener noreferrer">
-                                <svg viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                                </svg>
                                 GitHub
                             </a>
                             <a href="https://www.linkedin.com/in/dan-araya-19672a2bb" class="contact__link" target="_blank" rel="noopener noreferrer">
-                                <svg viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                                </svg>
                                 LinkedIn
                             </a>
                         </div>
                     </div>
                 </div>
             </footer>
+        </main>
+    </div>
 
+    <form class="terminal-command" id="terminal-command" role="search" aria-label="Navegación por comandos" hidden>
+        <div class="terminal-command__line">
+            <label for="command" aria-hidden="true">$</label>
+            <input id="command" type="text" aria-keyshortcuts="Alt+/" aria-label="Comando del portfolio" placeholder="Escribe help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+            <button type="submit">Enter</button>
         </div>
-    </div>
+        <p id="command-feedback" role="status"></p>
+    </form>
 
-    <!-- Navigation -->
-    <nav class="nav" aria-label="Secciones del portfolio">
-        <span class="nav__heading">EXPLORADOR <span>07</span></span>
-        <span class="nav__folder">⌄ portfolio /</span>
-        <button class="nav__item is-active" data-index="0" data-note="inicio.md">Inicio</button>
-        <button class="nav__item" data-index="1" data-note="proyectos.md">Proyectos</button>
-        <button class="nav__item" data-index="2" data-note="experiencia.md">Experiencia</button>
-        <button class="nav__item" data-index="3" data-note="sobre-mi.md">Sobre mí</button>
-        <button class="nav__item" data-index="4" data-note="stack.md">Stack</button>
-        <button class="nav__item" data-index="5" data-note="educacion.md">Educación</button>
-        <button class="nav__item" data-index="6" data-note="contacto.md">Contacto</button>
-    </nav>
+    <footer class="workspace-status">
+        <span class="availability">Disponible para trabajar</span>
+        <span id="sectionStatus" hidden></span>
+        <span class="shortcut" hidden><kbd>Alt+/</kbd> comandos</span>
+        <label class="theme-control" hidden>
+            Tema
+            <select id="portfolio-theme">
+                <option value="petroleo">Petróleo</option>
+                <option value="grafito">Grafito</option>
+                <option value="ambar">Ámbar</option>
+            </select>
+        </label>
+    </footer>
 
-    <!-- Direction arrow -->
-    <div class="direction-arrow" id="directionArrow" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-        </svg>
-    </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="main.js?v=language"></script>
+    <script src="main.js?v=tui"></script>
 </body>
 </html>

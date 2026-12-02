@@ -8,21 +8,24 @@
     <link rel="alternate" hreflang="es" href="proyecto.html">
     <link rel="alternate" hreflang="en" href="en/proyecto.html">
     <script src="language.js"></script>
+    <script src="theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=language">
-    <link rel="stylesheet" href="btc-case.css">
+    <link rel="stylesheet" href="styles.css?v=themes">
+    <link rel="stylesheet" href="case-study.css?v=tui">
+    <link rel="stylesheet" href="btc-case.css?v=tui">
 </head>
 <body class="case-page">
-    <div class="workspace-header">
-        <a class="workspace-brand" href="index.html#projects">◈ <span>DAN ARAYA</span></a>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="index.html#projects">Dan Araya</a>
         <span class="workspace-path">~/portfolio/proyectos/<span>btc-pipeline.md</span></span>
-        <a class="workspace-github" href="index.html#projects">Volver ↗</a>
+        <a class="workspace-github" href="index.html#projects">Volver</a>
         <a class="workspace-language" href="en/proyecto.html?lang=en" hreflang="en" lang="en">English</a>
-    </div>
+    </header>
 
-    <main class="prose-page">
+    <main class="prose-page" id="contenido">
 
         <a href="index.html#projects" class="prose-page__back">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -136,110 +139,114 @@ flowchart TB
 
         <h3>Capa Bronze</h3>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Métrica</th>
-                    <th>Binance (BTCUSDT)</th>
-                    <th>Buda (BTC-CLP)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Granularidad de la fuente</td>
-                    <td>Klines de 1 minuto</td>
-                    <td>Trades raw</td>
-                </tr>
-                <tr>
-                    <td>Cobertura temporal</td>
-                    <td>2017-08 a 2026-04</td>
-                    <td>2015-01 a 2026-04</td>
-                </tr>
-                <tr>
-                    <td>Días cubiertos</td>
-                    <td>~3.180</td>
-                    <td>4.138</td>
-                </tr>
-                <tr>
-                    <td>Records ingeridos</td>
-                    <td>~4.5M klines</td>
-                    <td>~2.67M trades</td>
-                </tr>
-                <tr>
-                    <td>Archivos en S3</td>
-                    <td>112</td>
-                    <td>246</td>
-                </tr>
-                <tr>
-                    <td>Particionado</td>
-                    <td>Hive (<code>year=YYYY/month=MM/</code>)</td>
-                    <td>Hive</td>
-                </tr>
-                <tr>
-                    <td>Verificación end-to-end</td>
-                    <td>gap-free, dedup en Silver</td>
-                    <td>0 gaps, 0 solapes (validado)</td>
-                </tr>
-                <tr>
-                    <td>Tiempo de backfill total</td>
-                    <td>7 min 27 s (concurrency=3)</td>
-                    <td>~10 h (concurrency=1)</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla con desplazamiento horizontal">
+    <table>
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Binance (BTCUSDT)</th>
+                        <th>Buda (BTC-CLP)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Granularidad de la fuente</td>
+                        <td>Klines de 1 minuto</td>
+                        <td>Trades raw</td>
+                    </tr>
+                    <tr>
+                        <td>Cobertura temporal</td>
+                        <td>2017-08 a 2026-04</td>
+                        <td>2015-01 a 2026-04</td>
+                    </tr>
+                    <tr>
+                        <td>Días cubiertos</td>
+                        <td>~3.180</td>
+                        <td>4.138</td>
+                    </tr>
+                    <tr>
+                        <td>Records ingeridos</td>
+                        <td>~4.5M klines</td>
+                        <td>~2.67M trades</td>
+                    </tr>
+                    <tr>
+                        <td>Archivos en S3</td>
+                        <td>112</td>
+                        <td>246</td>
+                    </tr>
+                    <tr>
+                        <td>Particionado</td>
+                        <td>Hive (<code>year=YYYY/month=MM/</code>)</td>
+                        <td>Hive</td>
+                    </tr>
+                    <tr>
+                        <td>Verificación end-to-end</td>
+                        <td>gap-free, dedup en Silver</td>
+                        <td>0 gaps, 0 solapes (validado)</td>
+                    </tr>
+                    <tr>
+                        <td>Tiempo de backfill total</td>
+                        <td>7 min 27 s (concurrency=3)</td>
+                        <td>~10 h (concurrency=1)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
         <p>La fuente FX (Mindicador.cl) tiene su propia escala: un único archivo JSON con 2.825 registros diarios cubriendo 2015-01 a 2026-05 (107 KB), ingerido en una sola invocación de Lambda.</p>
 
         <h3>Capa Silver</h3>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Métrica</th>
-                    <th>silver-buda</th>
-                    <th>silver-binance</th>
-                    <th>silver-fx</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Velas / registros</td>
-                    <td>5.83M velas</td>
-                    <td>4.58M velas</td>
-                    <td>4.143 fechas</td>
-                </tr>
-                <tr>
-                    <td>% interpolado / ffilled</td>
-                    <td>80.9% interpolado</td>
-                    <td>0.19% interpolado</td>
-                    <td>31.84% ffilled</td>
-                </tr>
-                <tr>
-                    <td>Particiones generadas</td>
-                    <td>134 (year/month)</td>
-                    <td>105 (year/month)</td>
-                    <td>1 (archivo único)</td>
-                </tr>
-                <tr>
-                    <td>Tiempo de ejecución</td>
-                    <td>47.6 s</td>
-                    <td>96.6 s</td>
-                    <td>6.04 s</td>
-                </tr>
-                <tr>
-                    <td>Peak de memoria</td>
-                    <td>~500 MB / 3008 MB</td>
-                    <td>2467 MB / 3008 MB</td>
-                    <td>&lt;100 MB / 512 MB</td>
-                </tr>
-                <tr>
-                    <td>Schema</td>
-                    <td>unified_candles (11 cols)</td>
-                    <td>unified_candles (11 cols)</td>
-                    <td>fx_usdclp (3 cols)</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla con desplazamiento horizontal">
+    <table>
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>silver-buda</th>
+                        <th>silver-binance</th>
+                        <th>silver-fx</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Velas / registros</td>
+                        <td>5.83M velas</td>
+                        <td>4.58M velas</td>
+                        <td>4.143 fechas</td>
+                    </tr>
+                    <tr>
+                        <td>% interpolado / ffilled</td>
+                        <td>80.9% interpolado</td>
+                        <td>0.19% interpolado</td>
+                        <td>31.84% ffilled</td>
+                    </tr>
+                    <tr>
+                        <td>Particiones generadas</td>
+                        <td>134 (year/month)</td>
+                        <td>105 (year/month)</td>
+                        <td>1 (archivo único)</td>
+                    </tr>
+                    <tr>
+                        <td>Tiempo de ejecución</td>
+                        <td>47.6 s</td>
+                        <td>96.6 s</td>
+                        <td>6.04 s</td>
+                    </tr>
+                    <tr>
+                        <td>Peak de memoria</td>
+                        <td>~500 MB / 3008 MB</td>
+                        <td>2467 MB / 3008 MB</td>
+                        <td>&lt;100 MB / 512 MB</td>
+                    </tr>
+                    <tr>
+                        <td>Schema</td>
+                        <td>unified_candles (11 cols)</td>
+                        <td>unified_candles (11 cols)</td>
+                        <td>fx_usdclp (3 cols)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
         <h2>Stack</h2>
 
@@ -441,20 +448,22 @@ aws s3 cp s3://btc-arbitrage-athena-results-001/queries/${QID}.csv query_results
 
         <p>El handler de Buda incluye instrumentación (<code>wall_clock_seconds</code>, <code>effective_rps</code>, <code>nominal_rps</code>, <code>throttle_429_events</code>) que escribe métricas en cada archivo Bronze. Esto permitió <strong>bajar <code>BUDA_THROTTLE_SECONDS</code> iterativamente</strong> de 3.0s → 2.0s → 1.0s cada paso justificado por evidencia del paso anterior:</p>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Throttle</th>
-                    <th>Ejecuciones validadas</th>
-                    <th>429 events</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>3.0s</td><td>92</td><td>0</td></tr>
-                <tr><td>2.0s</td><td>55</td><td>0</td></tr>
-                <tr><td>1.0s</td><td>100</td><td>0</td></tr>
-            </tbody>
-        </table>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla con desplazamiento horizontal">
+    <table>
+                <thead>
+                    <tr>
+                        <th>Throttle</th>
+                        <th>Ejecuciones validadas</th>
+                        <th>429 events</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>3.0s</td><td>92</td><td>0</td></tr>
+                    <tr><td>2.0s</td><td>55</td><td>0</td></tr>
+                    <tr><td>1.0s</td><td>100</td><td>0</td></tr>
+                </tbody>
+            </table>
+        </div>
 
         <p>Total: 247 ejecuciones, 0 throttle events. El cambio reduciría significativamente el tiempo de backfills futuros sobre otros pares de Buda (eth-clp, ltc-clp).</p>
 
@@ -544,17 +553,18 @@ aws s3 cp s3://btc-arbitrage-athena-results-001/queries/${QID}.csv query_results
 
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
     <script>
+        const palette = getComputedStyle(document.documentElement);
         mermaid.initialize({
             startOnLoad: true,
             theme: 'base',
             fontFamily: 'JetBrains Mono, monospace',
             themeVariables: {
-                primaryColor: '#181b21',
-                primaryTextColor: '#dce0e8',
-                primaryBorderColor: '#353b46',
-                lineColor: '#7d8597',
-                secondaryColor: '#181b21',
-                tertiaryColor: '#1f232b'
+                primaryColor: palette.getPropertyValue('--surface').trim(),
+                primaryTextColor: palette.getPropertyValue('--text').trim(),
+                primaryBorderColor: palette.getPropertyValue('--border').trim(),
+                lineColor: palette.getPropertyValue('--muted').trim(),
+                secondaryColor: palette.getPropertyValue('--surface').trim(),
+                tertiaryColor: palette.getPropertyValue('--surface-raised').trim()
             },
             flowchart: {
                 useMaxWidth: true,
