@@ -431,6 +431,8 @@ strong { color: var(--accent); font-weight: 600; }
 }
 
 .availability { color: var(--success); }
+.availability__action { white-space: nowrap; }
+.contact-cta { font-weight: 700; }
 .shortcut kbd { color: var(--text); }
 
 .theme-control {

@@ -165,7 +165,7 @@
 
     document.addEventListener('click', (event) => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        const link = event.target.closest('.nav__item, .workspace-brand, .skip-link');
+        const link = event.target.closest('.nav__item, .workspace-brand, .contact-cta, .skip-link');
         if (!link) return;
 
         event.preventDefault();
