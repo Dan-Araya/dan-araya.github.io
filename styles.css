@@ -331,6 +331,7 @@ strong { color: var(--accent); font-weight: 600; }
 
 .terminal-command {
     grid-area: prompt;
+    position: relative;
     min-width: 0;
     padding: .45rem .7rem;
     border-left: 2px solid var(--success);
@@ -344,10 +345,21 @@ strong { color: var(--accent); font-weight: 600; }
     color: var(--success);
 }
 
-.terminal-command input {
+.command-field {
     flex: 1;
     min-width: 0;
+    display: grid;
+}
+
+.terminal-command input, .command-example, .command-completion {
+    grid-area: 1 / 1;
+    min-width: 0;
     padding: .2rem .35ch;
+}
+
+.terminal-command input {
+    position: relative;
+    width: 100%;
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -355,7 +367,50 @@ strong { color: var(--accent); font-weight: 600; }
     caret-color: var(--success);
 }
 
-.terminal-command input::placeholder { color: var(--muted); opacity: 1; }
+.command-example, .command-completion {
+    width: max-content;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: pre;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.command-example { display: none; }
+.command-field input:placeholder-shown ~ .command-example { display: block; }
+.command-completion > span:first-child { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .command-example {
+        animation: command-example 4s 3;
+    }
+
+    .command-field:focus-within .command-example { animation: none; }
+
+    @keyframes command-example {
+        0% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(var(--example-length, 15)); }
+        35%, 73% { clip-path: inset(0); animation-timing-function: steps(var(--example-length, 15)); }
+        96%, 100% { clip-path: inset(0 100% 0 0); }
+    }
+}
+
+.command-options {
+    position: absolute;
+    z-index: 2;
+    inset: auto .7rem calc(100% + .25rem);
+    max-width: 32rem;
+    max-height: min(15rem, 40dvh);
+    overflow-y: auto;
+    margin: 0;
+    padding: .25rem;
+    list-style: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.command-options li { padding: .25rem 1ch; color: var(--link); cursor: pointer; }
+.command-options li:hover { color: var(--accent); }
+.command-options li[aria-selected="true"] { background: var(--surface-raised); color: var(--accent); }
 
 .terminal-command button { font-size: .875rem; }
 #command-feedback { color: var(--text-secondary); font-size: .875rem; overflow-wrap: anywhere; }

@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=themes">
+    <link rel="stylesheet" href="../styles.css?v=slash">
 </head>
 <body class="portfolio-page">
     <a class="skip-link" href="#terminal-output">Skip to content</a>
@@ -53,7 +53,7 @@
                         <h2 class="shell-command"><span aria-hidden="true">$</span> ls projects/</h2>
                         <ul>
                             <li><a href="https://github.com/Dan-Araya/mozjs128-wasm">mozjs128-wasm</a><span>SpiderMonkey 128 ESR port to WebAssembly</span></li>
-                            <li><a href="terral.html">terral</a><span>Elqui Valley weather observatory</span></li>
+                            <li><a href="terral.html">terral</a><span>Elqui Valley Wind Observatory</span></li>
                             <li><a href="proyecto.html">btc-arbitraje</a><span>BTC arbitrage data pipeline</span></li>
                         </ul>
                     </div>
@@ -89,7 +89,7 @@
                         </article>
                         <article class="project-card">
                             <div class="project-card__body">
-                                <h3 class="project-card__title"><a href="terral.html">Terral · Elqui Valley Observatory</a></h3>
+                                <h3 class="project-card__title"><a href="terral.html">Terral · Elqui Valley Wind Observatory</a></h3>
                                 <p class="project-card__description">An experimental weather observatory for Chile’s Elqui Valley. It uses CEAZA records and logistic regression models to estimate when the terral wind might start. It combines data collection, validation, and storage with a web dashboard.</p>
                                 <div class="project-card__tags">
                                     <span class="tag">Python</span>
@@ -143,7 +143,7 @@
                             <div class="experience-entry__info">
                                 <h3 class="experience-entry__title">Software Developer · AI Automation</h3>
                                 <p class="experience-entry__company">Mindrift (Toloka) · Freelance · Remote</p>
-                                <p class="experience-entry__detail">Built asynchronous Python workflows with asyncio and aiohttp to extract and structure <strong>over 16,000 records</strong> from public sources in a Bronze → Silver → Gold architecture.</p>
+                                <p class="experience-entry__detail">At Mindrift I extract and structure data from public sources. I use Python (asyncio and aiohttp) to automate collection asynchronously. The Bronze → Silver → Gold pipeline has processed <strong>over 16,000 records</strong>.</p>
                                 <p class="experience-entry__detail">Integrated REST APIs and SPARQL. Verified LLM-generated content against primary sources.</p>
                             </div>
                             <span class="experience-entry__date">Mar 2026–Present</span>
@@ -352,9 +352,14 @@
     <form class="terminal-command" id="terminal-command" role="search" aria-label="Command navigation" hidden>
         <div class="terminal-command__line">
             <label for="command" aria-hidden="true">$</label>
-            <input id="command" type="text" aria-keyshortcuts="Alt+/" aria-label="Portfolio command" placeholder="Type help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+            <div class="command-field">
+                <input id="command" type="text" role="combobox" aria-autocomplete="list" aria-controls="command-options" aria-expanded="false" aria-keyshortcuts="Alt+/" aria-label="Portfolio command. Type a slash to search files" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <span class="command-example" aria-hidden="true">/experience.md</span>
+                <span class="command-completion" aria-hidden="true"><span></span><span></span></span>
+            </div>
             <button type="submit">Enter</button>
         </div>
+        <ul id="command-options" class="command-options" role="listbox" aria-label="Matching files" hidden></ul>
         <p id="command-feedback" role="status"></p>
     </form>
 
@@ -372,6 +377,6 @@
         </label>
     </footer>
 
-    <script src="../main.js?v=tui"></script>
+    <script src="../main.js?v=slash"></script>
 </body>
 </html>

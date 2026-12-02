@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=themes">
+    <link rel="stylesheet" href="styles.css?v=slash">
 </head>
 <body class="portfolio-page">
     <a class="skip-link" href="#terminal-output">Ir al contenido</a>
@@ -53,7 +53,7 @@
                         <h2 class="shell-command"><span aria-hidden="true">$</span> ls proyectos/</h2>
                         <ul>
                             <li><a href="https://github.com/Dan-Araya/mozjs128-wasm">mozjs128-wasm</a><span>Port de SpiderMonkey 128 ESR a WebAssembly</span></li>
-                            <li><a href="terral.html">terral</a><span>Observatorio del Valle del Elqui</span></li>
+                            <li><a href="terral.html">terral</a><span>Observatorio del Viento en el Valle del Elqui</span></li>
                             <li><a href="proyecto.html">btc-arbitraje</a><span>Pipeline de arbitraje de BTC</span></li>
                         </ul>
                     </div>
@@ -89,7 +89,7 @@
                         </article>
                         <article class="project-card">
                             <div class="project-card__body">
-                                <h3 class="project-card__title"><a href="terral.html">Terral · Observatorio del Valle del Elqui</a></h3>
+                                <h3 class="project-card__title"><a href="terral.html">Terral · Observatorio del Viento en el Valle del Elqui</a></h3>
                                 <p class="project-card__description">Observatorio meteorológico experimental del Valle del Elqui. Utiliza registros de CEAZA para estimar el inicio del terral mediante modelos de regresión logística. Integra adquisición, validación y almacenamiento de datos con una aplicación web de consulta.</p>
                                 <div class="project-card__tags">
                                     <span class="tag">Python</span>
@@ -143,7 +143,7 @@
                             <div class="experience-entry__info">
                                 <h3 class="experience-entry__title">Software Developer · AI Automation</h3>
                                 <p class="experience-entry__company">Mindrift (Toloka) · Freelance · Remoto</p>
-                                <p class="experience-entry__detail">Automatización asíncrona con Python (asyncio/aiohttp) para extraer y estructurar <strong>más de 16.000 registros</strong> de fuentes públicas, mediante una arquitectura Bronze → Silver → Gold.</p>
+                                <p class="experience-entry__detail">En Mindrift trabajo extrayendo y estructurando datos de fuentes públicas. Uso Python (asyncio y aiohttp) para automatizar la recolección de forma asíncrona. El flujo Bronze → Silver → Gold ha procesado <strong>más de 16.000 registros</strong>.</p>
                                 <p class="experience-entry__detail">Integración de APIs REST y SPARQL. Verificación de contenido generado por LLM mediante contraste con fuentes primarias.</p>
                             </div>
                             <span class="experience-entry__date">Mar 2026 a actualidad</span>
@@ -352,9 +352,14 @@
     <form class="terminal-command" id="terminal-command" role="search" aria-label="Navegación por comandos" hidden>
         <div class="terminal-command__line">
             <label for="command" aria-hidden="true">$</label>
-            <input id="command" type="text" aria-keyshortcuts="Alt+/" aria-label="Comando del portfolio" placeholder="Escribe help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+            <div class="command-field">
+                <input id="command" type="text" role="combobox" aria-autocomplete="list" aria-controls="command-options" aria-expanded="false" aria-keyshortcuts="Alt+/" aria-label="Comando del portfolio. Escribe una barra para buscar archivos" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <span class="command-example" aria-hidden="true">/experiencia.md</span>
+                <span class="command-completion" aria-hidden="true"><span></span><span></span></span>
+            </div>
             <button type="submit">Enter</button>
         </div>
+        <ul id="command-options" class="command-options" role="listbox" aria-label="Archivos que coinciden" hidden></ul>
         <p id="command-feedback" role="status"></p>
     </form>
 
@@ -372,6 +377,6 @@
         </label>
     </footer>
 
-    <script src="main.js?v=tui"></script>
+    <script src="main.js?v=slash"></script>
 </body>
 </html>
