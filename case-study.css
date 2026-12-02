@@ -31,3 +31,6 @@
 .prose-page img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); }
 .prose-page figcaption { color: var(--muted); font-size: .875rem; margin-top: .4rem; }
 .case-links { display: flex; flex-wrap: wrap; gap: .45rem 2ch; margin: 1rem 0; font-size: .875rem; }
+
+.post-meta { color: var(--muted); font-size: .875rem; margin-bottom: 1.25rem; }
+.prose-page .blog-entry__title { margin-top: 0; }

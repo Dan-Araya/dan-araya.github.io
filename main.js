@@ -7,6 +7,7 @@
     }));
     const home = files[0];
     const projects = files.find((file) => file.link.hash === '#projects');
+    const posts = files.find((file) => file.link.hash === '#posts');
     const currentNote = document.querySelector('#currentNote');
     const status = document.querySelector('#sectionStatus');
     const form = document.querySelector('#terminal-command');
@@ -19,11 +20,11 @@
     const spanish = document.documentElement.lang === 'es';
     const projectDirectory = spanish ? 'proyectos' : 'projects';
     const messages = spanish ? {
-        help: '/<archivo> · buscar y abrir | ls · listar archivos | ls proyectos/ · ver proyectos | cat <archivo> · abrir un archivo | whoami · volver al inicio',
+        help: '/<archivo> · buscar y abrir | ls · listar archivos | ls proyectos/ · ver proyectos | ls posts/ · ver posts | cat <archivo> · abrir un archivo | whoami · volver al inicio',
         missing: 'Archivo desconocido. Usa ls para ver los nombres.',
         unknown: 'Comando desconocido. Escribe help para ver los comandos.'
     } : {
-        help: '/<file> · find and open | ls · list files | ls projects/ · view projects | cat <file> · open a file | whoami · return home',
+        help: '/<file> · find and open | ls · list files | ls projects/ · view projects | ls posts/ · view posts | cat <file> · open a file | whoami · return home',
         missing: 'Unknown file. Use ls to see the filenames.',
         unknown: 'Unknown command. Type help to see the commands.'
     };
@@ -39,7 +40,7 @@
         options.append(option);
         return { file, command, option };
     });
-    const examples = ['#experience', '#skills', '#projects'].map((hash) =>
+    const examples = ['#experience', '#skills', '#projects', '#posts'].map((hash) =>
         slashEntries.find(({ file }) => file.link.hash === hash).command
     );
     let exampleIndex = 0;
@@ -194,6 +195,8 @@
             openFile(home);
         } else if (command === 'ls' && !extra && argument?.replace(/\/$/, '') === projectDirectory) {
             openFile(projects);
+        } else if (command === 'ls' && !extra && argument?.replace(/\/$/, '') === 'posts') {
+            openFile(posts);
         } else if (command === 'ls' && !argument) {
             feedback.textContent = files.map((file) => file.name).join(' · ');
         } else if (command === 'help' && !argument) {

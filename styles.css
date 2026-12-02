@@ -230,6 +230,7 @@ strong { color: var(--accent); font-weight: 600; }
 }
 
 .project-card h3, .experience-entry h3, .blog-entry h3 { margin-bottom: .35rem; }
+.blog-entry__title a { color: var(--text); }
 .project-card h3 a { color: var(--text); }
 .project-card h3 a:hover { color: var(--accent); }
 
@@ -283,6 +284,7 @@ strong { color: var(--accent); font-weight: 600; }
     font-size: .875rem;
 }
 
+.posts__more { margin-top: 1rem; font-size: .875rem; }
 .about__bio p + p { margin-top: 1rem; }
 .skills__categories > div + div { margin-top: 1rem; }
 .skills__category-name { margin-bottom: .3rem; }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three decisions behind the SpiderMonkey port to WebAssembly · Dan Araya</title>
+    <meta name="description" content="No JIT, single thread and no Intl: why these decisions were made in the SpiderMonkey port to WebAssembly, and the 157 MB saved by disabling Intl. Originally published on LinkedIn.">
+    <link rel="canonical" href="https://dan-araya.github.io/en/posts/2026-12-02-decisiones-spidermonkey-wasm.html">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=dan">
+    <link rel="alternate" hreflang="es" href="../../posts/2026-12-02-decisiones-spidermonkey-wasm.html">
+    <link rel="alternate" hreflang="en" href="2026-12-02-decisiones-spidermonkey-wasm.html">
+    <script src="../../language.js"></script>
+    <script src="../../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css?v=posts">
+    <link rel="stylesheet" href="../../case-study.css?v=posts">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Three decisions behind the SpiderMonkey port to WebAssembly",
+        "datePublished": "2026-12-02T13:06:52+00:00",
+        "inLanguage": "en",
+        "author": {
+            "@type": "Person",
+            "name": "Dan Araya",
+            "url": "https://dan-araya.github.io/"
+        },
+        "mainEntityOfPage": "https://dan-araya.github.io/en/posts/2026-12-02-decisiones-spidermonkey-wasm.html"
+    }
+    </script>
+</head>
+<body class="case-page">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="../../index.html">Dan Araya</a>
+        <span class="workspace-path">~/portfolio/posts/<span>spidermonkey-wasm.md</span></span>
+        <a class="workspace-github" href="../../index.html#posts">Back</a>
+        <a class="workspace-language" href="../../posts/2026-12-02-decisiones-spidermonkey-wasm.html?lang=es" hreflang="es" lang="es">Español</a>
+    </header>
+
+    <main class="prose-page" id="content">
+        <a href="../../index.html#posts" class="prose-page__back">← Back to posts</a>
+        <h1>Three decisions behind the SpiderMonkey port to WebAssembly</h1>
+        <p class="post-meta">December 2, 2026 · Originally published on <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_el-lunes-dije-que-ampliar%C3%ADa-el-porqu%C3%A9-de-activity-7533879361180094465-VW2K" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+        <p>On Monday I said I would expand on the why of some decisions I made for the SpiderMonkey (SM) port to WebAssembly (wasm). Today is the day. And although this is a technical post, I'll explain everything so it doesn't sound like geek jargon, and so the reason behind each decision is truly understood.</p>
+        <p>That said, before the read: I published a demo with SpiderMonkey running in the browser. Some fractals written in JavaScript that you can modify live to see how they change and run in the wasm SpiderMonkey that lives inside the browser engine (thx to Claude for doing the math, again). At the bottom right, a status viewer for that SM. Link: <a href="https://dan-araya.github.io/moz128-test-julia/" target="_blank" rel="noopener noreferrer">https://dan-araya.github.io/moz128-test-julia/</a></p>
+        <p>Now, the project. The first thing I did was research whether a port like this had been done before. See, the goal was to bring 0 A.D. to the web, not SM. And something already available would save us weeks of work.</p>
+        <p>Unfortunately, it hadn't been done exactly as we needed it, although progress had been made: in 2020 the Bytecode Alliance brought SpiderMonkey to WASI. WASI is an interface that lets a program compiled to wasm interact with the operating system. It's useful because WebAssembly is, by default, deaf, blind and mute to its execution environment. The problem is that we would run SM inside the browser itself, not on an operating system.</p>
+        <p>Even so, the Bytecode Alliance's port research gave us clues about the scope and limitations of the project. The two decisions (really, limitations) we took from them were:</p>
+        <ol>
+            <li><strong>No JIT.</strong> JIT is a technique modern browsers use to compile code while running it. A hybrid between compilation and interpretation. The problem is that wasm requires precompiled and validated code before running, not on-the-fly interpretation. Ok, we took it (did we have another choice?).</li>
+            <li><strong>Single thread.</strong> That is, instructions go one after another, not in parallel processes (multithread). We were more careful about this one because, although in 2020 it was a prohibitive limitation, today wasm does support multithread. But nothing is free. A web app that uses multithread has to be served by a server with a specific configuration (COOP and COEP headers, for those in the know) and it makes debugging the app harder (non-deterministic errors, fewer tools, etc.). In single thread everything is simpler. We took it. The other thing, later, maybe.</li>
+        </ol>
+        <p>The last decision (and this one was genuinely our decision) was:</p>
+        <ol start="3">
+            <li><strong>Disable Intl.</strong> Intl is support for cultural and linguistic rules in the engine. The engine works without it in any language. But it doesn't automatically adapt formats to the client's view (it doesn't switch MM/DD/YYYY to DD/MM/YYYY automatically, for example). By disabling it, we saved about 157 MB of almost unnecessary weight.</li>
+        </ol>
+        <p>That's it.</p>
+        <div class="case-links">
+            <a href="https://dan-araya.github.io/moz128-test-julia/" target="_blank" rel="noopener noreferrer">View the demo ↗</a>
+            <a href="https://github.com/Dan-Araya/mozjs128-wasm" target="_blank" rel="noopener noreferrer">View the repo ↗</a>
+        </div>
+        <a href="../../index.html#posts" class="prose-page__back">← Back to posts</a>
+    </main>
+</body>
+</html>
