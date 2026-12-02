@@ -1,4 +1,4 @@
-import { CODIGO_INICIAL, EJEMPLOS, DT } from "./ejemplos.js";
+import { CODIGO_INICIAL, VISTA_INICIAL, DT } from "./ejemplo.js";
 import { Lienzo } from "./lienzo.js";
 import { icono } from "./iconos.js";
 
@@ -19,8 +19,7 @@ const RETRASO_COMPILAR = 500;
 
 let lote,
   valores,
-  seleccion = 0,
-  ejemplo = EJEMPLOS[0];
+  seleccion = 0;
 
 const lienzo = new Lienzo($("lienzo"), {
   alSonda: (i) => {
@@ -36,9 +35,6 @@ for (const el of document.querySelectorAll("[data-icon]"))
   el.innerHTML = icono(el.dataset.icon);
 $("muestra").innerHTML = CAMPOS.map(
   (c) => "<tr><td>" + c + "</td><td>—</td></tr>",
-).join("");
-$("presets").innerHTML = EJEMPLOS.map(
-  (e) => '<option value="' + e.id + '">' + e.nombre + "</option>",
 ).join("");
 
 let aplicado = "",
@@ -156,7 +152,6 @@ function controles() {
   }
   $("reinicio").disabled = preparando || !worker;
   $("restaurar").disabled = preparando || !worker;
-  $("presets").disabled = preparando;
   $("version").textContent = version ? "Código v" + version : "Código —";
   edicion();
 }
@@ -241,8 +236,15 @@ async function evaluar({ avanzar = false } = {}) {
   try {
     const respuesta = await rpc("paso", { estado: lote, t });
     if (id !== generacion) return;
-    lote = respuesta.estado;
-    for (let k = 0; k < valores.length; k++) valores[k] = lote[k * 4 + 2];
+    // El motor devuelve el lote entero, pero x e y son de la interfaz: sólo
+    // se toma la columna del valor. Si se copiara el lote completo, una
+    // respuesta en vuelo borraría una ventana recién recalculada.
+    const salida = respuesta.estado;
+    for (let k = 0; k < valores.length; k++) {
+      const v = salida[k * 4 + 2];
+      valores[k] = v;
+      lote[k * 4 + 2] = v;
+    }
     msEvaluar = respuesta.ms;
     memoria = respuesta.memoria;
     fuera = respuesta.fuera;
@@ -435,18 +437,13 @@ function sincronizarScroll() {
   $("tinta").scrollTop = $("lineas").scrollTop = editor.scrollTop;
   $("tinta").scrollLeft = editor.scrollLeft;
 }
-function ventanaDe(ejemplo) {
-  lienzo.vista = { ...ejemplo.vista };
+function restaurar() {
+  editor.value = CODIGO_INICIAL;
+  resaltar();
+  lienzo.vista = { ...VISTA_INICIAL };
   lienzo.seleccion = -1;
   geometriaCambiada();
-}
-function elegir(id) {
-  const e = EJEMPLOS.find((x) => x.id === id) || EJEMPLOS[0];
-  ejemplo = e;
-  editor.value = e.codigo;
-  resaltar();
-  ventanaDe(e);
-  compilar(e.codigo);
+  compilar(CODIGO_INICIAL);
 }
 
 editor.oninput = () => {
@@ -461,8 +458,7 @@ editor.onkeydown = (e) => {
     compilar(editor.value);
   }
 };
-$("restaurar").onclick = () => elegir(ejemplo.id);
-$("presets").onchange = (e) => elegir(e.target.value);
+$("restaurar").onclick = restaurar;
 $("reinicio").onclick = () => {
   paso = 0;
   panel();

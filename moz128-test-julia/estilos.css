@@ -641,23 +641,6 @@ th {
   color: #c8cbd4;
   margin: 12px 0;
 }
-.selector-ejemplos {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font: 0.74rem var(--mono);
-  color: var(--muted);
-}
-.selector-ejemplos select {
-  font: 0.78rem var(--mono);
-  color: var(--text);
-  background: var(--inset);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 4px 6px;
-  cursor: pointer;
-  max-width: 175px;
-}
 .metricas b.mal {
   color: var(--alerta);
 }
@@ -667,8 +650,5 @@ th {
   }
   .metricas b {
     font-size: 0.82rem;
-  }
-  .selector-ejemplos span {
-    display: none;
   }
 }
