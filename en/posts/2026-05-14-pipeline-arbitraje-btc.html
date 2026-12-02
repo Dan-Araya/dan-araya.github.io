@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data pipeline: 9 years of BTC arbitrage · Dan Araya</title>
+    <meta name="description" content="An AWS pipeline rebuilds 9 years of price differences between Buda and Binance: 10.4 million candles and a query in 3 seconds. Originally published on LinkedIn.">
+    <link rel="canonical" href="https://dan-araya.github.io/en/posts/2026-05-14-pipeline-arbitraje-btc.html">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=dan">
+    <link rel="alternate" hreflang="es" href="../../posts/2026-05-14-pipeline-arbitraje-btc.html">
+    <link rel="alternate" hreflang="en" href="2026-05-14-pipeline-arbitraje-btc.html">
+    <script src="../../language.js"></script>
+    <script src="../../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css?v=posts">
+    <link rel="stylesheet" href="../../case-study.css?v=posts">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Data pipeline: 9 years of BTC arbitrage",
+        "datePublished": "2026-05-14T19:47:00+00:00",
+        "inLanguage": "en",
+        "author": {
+            "@type": "Person",
+            "name": "Dan Araya",
+            "url": "https://dan-araya.github.io/"
+        },
+        "mainEntityOfPage": "https://dan-araya.github.io/en/posts/2026-05-14-pipeline-arbitraje-btc.html"
+    }
+    </script>
+</head>
+<body class="case-page">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="../../index.html">Dan Araya</a>
+        <span class="workspace-path">~/portfolio/posts/<span>arbitraje-btc.md</span></span>
+        <a class="workspace-github" href="../../index.html#posts">Back</a>
+        <a class="workspace-language" href="../../posts/2026-05-14-pipeline-arbitraje-btc.html?lang=es" hreflang="es" lang="es">Español</a>
+    </header>
+
+    <main class="prose-page" id="content">
+        <a href="../../index.html#posts" class="prose-page__back">← Back to posts</a>
+        <h1>Data pipeline: 9 years of BTC arbitrage</h1>
+        <p class="post-meta">May 14, 2026 · Originally published on <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_dataengineering-aws-bitcoin-activity-7460777922249994242-I59F" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+        <p>For a while now I've been wondering whether there has been any significant difference in BTC price between the Chilean market and the global market. So, getting to work, I built a data pipeline to reconstruct 9 years of price differences between a Chilean exchange (Buda) and a US one (Binance).</p>
+        <p>And, although the project focuses more on the pipeline, the data ingestion and transformation, I was able to confirm that there are indeed some differences... Or rather, there were. Let's see.</p>
+        <p>The data:</p>
+        <ul>
+            <li>10,898 episodes of significant differences were identified. That is, they lasted more than 5 minutes, and meant a price variation greater than 1% (price on Buda &gt; price on Binance).</li>
+            <li>The typical episode was fleeting, with a median of 6 minutes.</li>
+            <li>Even so, just the top 20 episodes by intensity accumulated 34 hours in total, with an average duration of 1 h 42 m per episode and an average spread of 11.35%. They were concentrated mostly in 2017 and 2021 (the longest episode, at 5 h 3 m of discrepancy, highlighted in red), and were mainly associated with milestones in BTC's valuation. December 7, 2017 (yellow rows highlighted in the image), for example, was the day BTC first crossed USD 15,000.</li>
+        </ul>
+        <p>These are the juicy bits, of course. But as I said, it's the final and smallest part of the project. After all, the work was that of a Data Engineering pipeline: AWS Lambda + Step Functions for ingestion, S3 with medallion architecture, Glue Catalog + Athena with partition projection for analytical querying, all in Terraform. 10.4 million candles processed; a SQL query resolves the analysis in 3 seconds over 9 years of data.</p>
+        <p>Repo + README:</p>
+        <div class="case-links">
+            <a href="https://github.com/Dan-Araya/Pipeline-de-datos-para-analisis-de-arbitraje-de-BTC" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+            <a href="../proyecto.html">Read the full case study</a>
+        </div>
+        <p class="post-note">The original table with the highlighted episodes is on <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_dataengineering-aws-bitcoin-activity-7460777922249994242-I59F" target="_blank" rel="noopener noreferrer">the LinkedIn post</a>.</p>
+        <a href="../../index.html#posts" class="prose-page__back">← Back to posts</a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Glue Catalog: three ways to populate it · Dan Araya</title>
+    <meta name="description" content="Crawlers, Athena or infrastructure as code: the pros and cons of the three ways to populate AWS's metadata catalog. Originally published on LinkedIn.">
+    <link rel="canonical" href="https://dan-araya.github.io/en/posts/2026-05-26-glue-catalog.html">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=dan">
+    <link rel="alternate" hreflang="es" href="../../posts/2026-05-26-glue-catalog.html">
+    <link rel="alternate" hreflang="en" href="2026-05-26-glue-catalog.html">
+    <script src="../../language.js"></script>
+    <script src="../../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css?v=posts">
+    <link rel="stylesheet" href="../../case-study.css?v=posts">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "AWS Glue Catalog: three ways to populate it",
+        "datePublished": "2026-05-26T14:45:00+00:00",
+        "inLanguage": "en",
+        "author": {
+            "@type": "Person",
+            "name": "Dan Araya",
+            "url": "https://dan-araya.github.io/"
+        },
+        "mainEntityOfPage": "https://dan-araya.github.io/en/posts/2026-05-26-glue-catalog.html"
+    }
+    </script>
+</head>
+<body class="case-page">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="../../index.html">Dan Araya</a>
+        <span class="workspace-path">~/portfolio/posts/<span>glue-catalog.md</span></span>
+        <a class="workspace-github" href="../../index.html#posts">Back</a>
+        <a class="workspace-language" href="../../posts/2026-05-26-glue-catalog.html?lang=es" hreflang="es" lang="es">Español</a>
+    </header>
+
+    <main class="prose-page" id="content">
+        <a href="../../index.html#posts" class="prose-page__back">← Back to posts</a>
+        <h1>AWS Glue Catalog: three ways to populate it</h1>
+        <p class="post-meta">May 26, 2026 · Originally published on <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_dataengineering-aws-terraform-activity-7465050363361062912-gK89" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+        <p>One of AWS's most useful tools, because of how many services it connects to, is the Glue Catalog. But what exactly is it? Basically, it's the centralized catalog of our tables' metadata in a Data Lake. Without it, data governance gets a bit complicated (to put it mildly): separate DDL definitions for Athena, Redshift and/or EMR, different maintainability for each... An unnecessary mess when all these services can query a single source of truth (our Glue Catalog).</p>
+        <p>Now, this is relatively well known. What maybe doesn't get explored as much are the 3 ways we have to create it (or populate it, rather), and the pros and cons of each:</p>
+        <ol>
+            <li><strong>Glue Crawlers:</strong> Probably the best-known way. And for good reason: zero configuration effort, automatic alerts on schema changes, and partition management. Who wouldn't want that? Well, it can also get expensive, it's slow for real-time pipelines, and a corrupt record could break the table.</li>
+            <li><strong>Directly in Athena:</strong> Gives us absolute per-query control, direct $0 cost (though watch out, Athena charges $5 per TB scanned) and it's fully auditable. The downside: it's heavy manual work (managing tables and partitions one by one), very fragile and unsustainable at scale.</li>
+            <li><strong>IaC (Infrastructure as Code):</strong> I won't be objective, it's my favorite way. Maximum efficiency, immediate table availability and full control of the schema. Though, of course, it can get complicated if the business logic changes, because it means modifying the code and redeploying.</li>
+        </ol>
+        <p>In the end, as with everything in Cloud, the choice depends on the needs and the specific problems we're trying to solve. Sharing an infographic below 😉.</p>
+        <p class="post-note">The original infographic is on <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_dataengineering-aws-terraform-activity-7465050363361062912-gK89" target="_blank" rel="noopener noreferrer">the LinkedIn post</a>.</p>
+        <a href="../../index.html#posts" class="prose-page__back">← Back to posts</a>
+    </main>
+</body>
+</html>

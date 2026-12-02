@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De Age of Empires a 0 A.D.: el port de SpiderMonkey a WebAssembly · Dan Araya</title>
+    <meta name="description" content="Por qué el port de SpiderMonkey a WebAssembly nació para llevar 0 A.D. al navegador: 14 parches, sin JIT, single thread y un binario de 4,8 MB. Publicado originalmente en LinkedIn.">
+    <link rel="canonical" href="https://dan-araya.github.io/posts/2026-11-30-age-of-empires-spidermonkey-wasm.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=dan">
+    <link rel="alternate" hreflang="es" href="2026-11-30-age-of-empires-spidermonkey-wasm.html">
+    <link rel="alternate" hreflang="en" href="../en/posts/2026-11-30-age-of-empires-spidermonkey-wasm.html">
+    <script src="../language.js"></script>
+    <script src="../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=posts">
+    <link rel="stylesheet" href="../case-study.css?v=posts">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "De Age of Empires a 0 A.D.: el port de SpiderMonkey a WebAssembly",
+        "datePublished": "2026-11-30T13:01:00+00:00",
+        "inLanguage": "es",
+        "author": {
+            "@type": "Person",
+            "name": "Dan Araya",
+            "url": "https://dan-araya.github.io/"
+        },
+        "mainEntityOfPage": "https://dan-araya.github.io/posts/2026-11-30-age-of-empires-spidermonkey-wasm.html"
+    }
+    </script>
+</head>
+<body class="case-page">
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="../index.html">Dan Araya</a>
+        <span class="workspace-path">~/portfolio/posts/<span>age-of-empires.md</span></span>
+        <a class="workspace-github" href="../index.html#posts">Volver</a>
+        <a class="workspace-language" href="../en/posts/2026-11-30-age-of-empires-spidermonkey-wasm.html?lang=en" hreflang="en" lang="en">English</a>
+    </header>
+
+    <main class="prose-page" id="contenido">
+        <a href="../index.html#posts" class="prose-page__back">← Volver a posts</a>
+        <h1>De Age of Empires a 0 A.D.: el port de SpiderMonkey a WebAssembly</h1>
+        <p class="post-meta">30 de noviembre de 2026 · Publicado originalmente en <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_quer%C3%ADa-migrar-age-of-empires-al-navegador-activity-7533153183720812544-dIEl" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+        <p>Quería migrar Age of Empires al navegador, pero claro, es código propietario, Microsoft, no. Un lío. Sin embargo, existe 0 A.D., un juego maravilloso, inspirado en AoE, de código abierto. Así que me puse manos a la obra: 0 A.D. a la web.</p>
+        <p>¿El problema? El código C++ se puede compilar sin problemas a WebAssembly para ejecutarlo dentro del navegador (WebAssembly es el secreto para los ports de juegos al navegador; hasta hay quien ha montado un linux en una pestaña: <a href="https://unkernel.dev/" target="_blank" rel="noopener noreferrer">https://unkernel.dev/</a>). Pero 0 A.D. utiliza JavaScript corriendo sobre SpiderMonkey (¡el mismo motor de Firefox!) para la IA del juego, Petra, para la GUI, etc.</p>
+        <p>Yo, que soy un entusiasta de WebAssembly (¡hasta me saqué una <a href="https://ti-user-certificates.s3.amazonaws.com/e0df7fbf-a057-42af-8a1f-590912be5460/229825ea-5fd2-40f0-bde0-048f9193a4be-dan-araya-2b11a802-ff8c-47dd-8b1b-c18a30dce0b1-certificate.pdf" target="_blank" rel="noopener noreferrer">certificación</a> hace un tiempo!), noté de inmediato el desafío: JavaScript no se puede compilar directamente a WebAssembly de la misma manera que C++.</p>
+        <p>Así que tenía dos opciones:</p>
+        <ol>
+            <li>Utilizar el motor de JavaScript del navegador donde se ejecutará el juego.</li>
+            <li>Empaquetar todo en un solo binario WASM que incluya tanto el motor del juego en C++ como el motor de JavaScript, SpiderMonkey.</li>
+        </ol>
+        <p>La opción 1 parecía más sencilla, pero involucraba tocar todo un puente JS/C++ de más de 12.000 líneas de código (thx to Claude for doing the math), así que no, gracias. Con la opción 2, esas líneas se mantendrían intactas y la verdad es hasta más interesante compilar SpiderMonkey para que corra dentro del motor del navegador, y es un proyecto que tiene valor por sí mismo.</p>
+        <p>Así, tras unas semanas de trabajo, tenemos 14 parches que permiten compilar SpiderMonkey a WebAssembly para que corra dentro del propio navegador. Un inception en toda ley. Y, aunque nació con el objetivo de migrar 0 A.D. a la web, esta parte del proyecto es agnóstica, así que la puedes utilizar si la necesitas para algún proyecto propio. Link al repo: <a href="https://github.com/Dan-Araya/mozjs128-wasm" target="_blank" rel="noopener noreferrer">https://github.com/Dan-Araya/mozjs128-wasm</a></p>
+        <p>Algunos detalles técnicos útiles (cuya justificación ampliaré en un <a href="2026-12-02-decisiones-spidermonkey-wasm.html">próximo post</a>): la versión compilada es la 128.13.0 ESR. Compila con Emscripten 4.0.10. Es single-threaded, sin JIT, sin WASI y sin Intl. El binario resultante pesa unos 4,8 MB y ha sido probado tanto en Chrome como en Node.js.</p>
+        <p>¡Buen lunes!</p>
+        <p>PD: Comparto igual un esquema comparativo que hice en su momento para visualizar mejor las diferencias arquitectónicas disponibles. Como dije en el post, finalmente optamos por la opción de la derecha ;)</p>
+        <p class="post-note">El esquema comparativo original está en <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_quer%C3%ADa-migrar-age-of-empires-al-navegador-activity-7533153183720812544-dIEl" target="_blank" rel="noopener noreferrer">la publicación de LinkedIn</a>.</p>
+        <a href="../index.html#posts" class="prose-page__back">← Volver a posts</a>
+    </main>
+</body>
+</html>

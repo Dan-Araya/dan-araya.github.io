@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelos de OpenCode por rendimiento en ingeniería de software · Dan Araya</title>
+    <meta name="description" content="Lo que cambia cuando se rankean los modelos del plan Go de OpenCode por SWE-Bench Pro en vez de por capacidad general. Publicado originalmente en LinkedIn.">
+    <link rel="canonical" href="https://dan-araya.github.io/posts/2026-08-13-modelos-opencode-swebench.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=dan">
+    <link rel="alternate" hreflang="es" href="2026-08-13-modelos-opencode-swebench.html">
+    <link rel="alternate" hreflang="en" href="../en/posts/2026-08-13-modelos-opencode-swebench.html">
+    <script src="../language.js"></script>
+    <script src="../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=posts">
+    <link rel="stylesheet" href="../case-study.css?v=posts">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Modelos de OpenCode por rendimiento en ingeniería de software",
+        "datePublished": "2026-08-13T19:07:00+00:00",
+        "inLanguage": "es",
+        "author": {
+            "@type": "Person",
+            "name": "Dan Araya",
+            "url": "https://dan-araya.github.io/"
+        },
+        "mainEntityOfPage": "https://dan-araya.github.io/posts/2026-08-13-modelos-opencode-swebench.html"
+    }
+    </script>
+</head>
+<body class="case-page">
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="../index.html">Dan Araya</a>
+        <span class="workspace-path">~/portfolio/posts/<span>opencode-swebench.md</span></span>
+        <a class="workspace-github" href="../index.html#posts">Volver</a>
+        <a class="workspace-language" href="../en/posts/2026-08-13-modelos-opencode-swebench.html?lang=en" hreflang="en" lang="en">English</a>
+    </header>
+
+    <main class="prose-page" id="contenido">
+        <a href="../index.html#posts" class="prose-page__back">← Volver a posts</a>
+        <h1>Modelos de OpenCode por rendimiento en ingeniería de software</h1>
+        <p class="post-meta">13 de agosto de 2026 · Publicado originalmente en <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_qu%C3%A9-pasa-si-graficamos-los-modelos-de-plan-activity-7493745099076595713-d92a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+        <p>¿Qué pasa si graficamos los modelos de plan Go de OpenCode no por capacidad general, sino por rendimiento específico en ingeniería de software?</p>
+        <p>Ayer publiqué un gráfico con todos los modelos de plan Go de OpenCode posicionados según su nota en el Intelligence Index y su capacidad de uso. Pero el Intelligence Index tiene un matiz interesante. Ranquea los modelos según capacidad general. Es decir, es una puntuación que evalúa tareas agénticas + razonamiento científico + conocimiento general + manejo de contexto.</p>
+        <p>Si ordenamos los mismos modelos según su capacidad para resolver problemas reales de ingeniería de software, como mide el benchmark SWE-Bench Pro, obtenemos resultados interesantes.</p>
+        <p>MiMo-V2.5 por ejemplo obtiene mejor nota que DeepSeek V4 Flash, por el mismo costo (aunque DS Flash tiene mejor nota general). Lo que lo posiciona como una alternativa económica para codificación, sobre todo tras los últimos problemas de OpenCode con Flash.</p>
+        <p>GPT-5.6 Representa el equilibrio entre capacidad de uso y potencia de razonamiento.</p>
+        <p>Mientras que Qwen3.8 Max obtiene la mayor puntuación en potencia aunque a un coste muy elevado.</p>
+        <p>Kimi K3, lamentablemente, no tiene publicada su puntuación en SWE-Bench Pro, así que decidí no incluirlo.</p>
+        <p>Finalmente, igual que en el <a href="2026-08-12-modelos-opencode-capacidad-uso.html">gráfico anterior</a>, el eje X es logarítmico, mientras que el eje Y es lineal. De nuevo la diferencia de potencia entre los modelos con mayor razonamiento y los con menos es porcentual, mientras que sus diferencias en costos es de varios órdenes de magnitud.</p>
+        <p class="post-note">El gráfico original está en <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_qu%C3%A9-pasa-si-graficamos-los-modelos-de-plan-activity-7493745099076595713-d92a" target="_blank" rel="noopener noreferrer">la publicación de LinkedIn</a>.</p>
+        <a href="../index.html#posts" class="prose-page__back">← Volver a posts</a>
+    </main>
+</body>
+</html>

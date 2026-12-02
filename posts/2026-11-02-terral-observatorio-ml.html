@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terral: un observatorio del viento con machine learning · Dan Araya</title>
+    <meta name="description" content="Un observatorio que aplica machine learning para anticipar terrales en horizontes de 1 a 24 horas, entrenado con datos de CEAZA. Publicado originalmente en LinkedIn.">
+    <link rel="canonical" href="https://dan-araya.github.io/posts/2026-11-02-terral-observatorio-ml.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=dan">
+    <link rel="alternate" hreflang="es" href="2026-11-02-terral-observatorio-ml.html">
+    <link rel="alternate" hreflang="en" href="../en/posts/2026-11-02-terral-observatorio-ml.html">
+    <script src="../language.js"></script>
+    <script src="../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=posts">
+    <link rel="stylesheet" href="../case-study.css?v=posts">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Terral: un observatorio del viento con machine learning",
+        "datePublished": "2026-11-02T12:47:00+00:00",
+        "inLanguage": "es",
+        "author": {
+            "@type": "Person",
+            "name": "Dan Araya",
+            "url": "https://dan-araya.github.io/"
+        },
+        "mainEntityOfPage": "https://dan-araya.github.io/posts/2026-11-02-terral-observatorio-ml.html"
+    }
+    </script>
+</head>
+<body class="case-page">
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="../index.html">Dan Araya</a>
+        <span class="workspace-path">~/portfolio/posts/<span>terral-ml.md</span></span>
+        <a class="workspace-github" href="../index.html#posts">Volver</a>
+        <a class="workspace-language" href="../en/posts/2026-11-02-terral-observatorio-ml.html?lang=en" hreflang="en" lang="en">English</a>
+    </header>
+
+    <main class="prose-page" id="contenido">
+        <a href="../index.html#posts" class="prose-page__back">← Volver a posts</a>
+        <h1>Terral: un observatorio del viento con machine learning</h1>
+        <p class="post-meta">2 de noviembre de 2026 · Publicado originalmente en <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_cienciadedatos-machinelearning-python-activity-7523002776444989440-Y5y3" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+        <p>Un fenómeno fascinante del Elqui es el Terral: Un viento cálido que baja por la cordillera, que sube la temperatura y que alguna que otra vez ha producido destrozos importantes. Los grandes modelos meteorológicos lo ignoran por ser un fenómeno local, y esto genera problemas como predicciones de lluvia que no se cumplen, o fuertes vientos que no se anticipan.</p>
+        <p>Siempre me pregunté cómo se producía, y si era posible predecirlo. La primera pregunta la respondió la ciencia; para responder la segunda, estamos trabajando.</p>
+        <p>Para ello construí un observatorio del viento que aplica Machine Learning para intentar predecir posibles terrales en diferentes horizontes temporales (1, 3, 6, 8, 12 y 24 horas).</p>
+        <p>Los modelos se entrenaron con datos de 2013 a 2021 provenientes de las estaciones meteorológicas del CEAZA, y se evaluaron con datos de 2022 y 2023 provenientes de la misma institución.</p>
+        <p>¿Los resultados? En la ventana de 24 horas:</p>
+        <ul>
+            <li>Se anticiparon 18 de los 21 episodios (86 %).</li>
+            <li>La anticipación mediana fue de ocho horas entre los episodios detectados.</li>
+            <li>Se observaron 2,19 falsas alarmas por mes evaluable.</li>
+        </ul>
+        <p>Son resultados prometedores, pero aún experimentales, claro. Actualmente estamos ampliando la evaluación con datos posteriores a 2023 y evaluando cómo predecir otros criterios importantes como duración, velocidad del viento y hora precisa de inicio.</p>
+        <p>Puedes revisarlo aquí 👇</p>
+        <div class="case-links">
+            <a href="https://www.terral.live/" target="_blank" rel="noopener noreferrer">🌬️ Ver el observatorio ↗</a>
+            <a href="https://github.com/Dan-Araya/terral" target="_blank" rel="noopener noreferrer">💻 Código en GitHub ↗</a>
+        </div>
+        <a href="../index.html#posts" class="prose-page__back">← Volver a posts</a>
+    </main>
+</body>
+</html>

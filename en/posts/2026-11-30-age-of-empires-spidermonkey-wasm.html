@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Age of Empires to 0 A.D.: the SpiderMonkey port to WebAssembly · Dan Araya</title>
+    <meta name="description" content="Why the SpiderMonkey port to WebAssembly was born to bring 0 A.D. to the browser: 14 patches, no JIT, single thread and a 4.8 MB binary. Originally published on LinkedIn.">
+    <link rel="canonical" href="https://dan-araya.github.io/en/posts/2026-11-30-age-of-empires-spidermonkey-wasm.html">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=dan">
+    <link rel="alternate" hreflang="es" href="../../posts/2026-11-30-age-of-empires-spidermonkey-wasm.html">
+    <link rel="alternate" hreflang="en" href="2026-11-30-age-of-empires-spidermonkey-wasm.html">
+    <script src="../../language.js"></script>
+    <script src="../../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css?v=posts">
+    <link rel="stylesheet" href="../../case-study.css?v=posts">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "From Age of Empires to 0 A.D.: the SpiderMonkey port to WebAssembly",
+        "datePublished": "2026-11-30T13:01:00+00:00",
+        "inLanguage": "en",
+        "author": {
+            "@type": "Person",
+            "name": "Dan Araya",
+            "url": "https://dan-araya.github.io/"
+        },
+        "mainEntityOfPage": "https://dan-araya.github.io/en/posts/2026-11-30-age-of-empires-spidermonkey-wasm.html"
+    }
+    </script>
+</head>
+<body class="case-page">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="../../index.html">Dan Araya</a>
+        <span class="workspace-path">~/portfolio/posts/<span>age-of-empires.md</span></span>
+        <a class="workspace-github" href="../../index.html#posts">Back</a>
+        <a class="workspace-language" href="../../posts/2026-11-30-age-of-empires-spidermonkey-wasm.html?lang=es" hreflang="es" lang="es">Español</a>
+    </header>
+
+    <main class="prose-page" id="content">
+        <a href="../../index.html#posts" class="prose-page__back">← Back to posts</a>
+        <h1>From Age of Empires to 0 A.D.: the SpiderMonkey port to WebAssembly</h1>
+        <p class="post-meta">November 30, 2026 · Originally published on <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_quer%C3%ADa-migrar-age-of-empires-al-navegador-activity-7533153183720812544-dIEl" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+        <p>I wanted to port Age of Empires to the browser, but of course, it's proprietary code, Microsoft, nope. A mess. Still, there's 0 A.D., a wonderful open-source game inspired by AoE. So I got to work: 0 A.D. to the web.</p>
+        <p>The problem? C++ code compiles to WebAssembly just fine to run inside the browser (WebAssembly is the secret behind browser game ports; someone has even set up a Linux in a tab: <a href="https://unkernel.dev/" target="_blank" rel="noopener noreferrer">https://unkernel.dev/</a>). But 0 A.D. uses JavaScript running on SpiderMonkey (the same engine as Firefox!) for the game's AI, Petra, for the GUI, etc.</p>
+        <p>Being a WebAssembly enthusiast myself (I even got a <a href="https://ti-user-certificates.s3.amazonaws.com/e0df7fbf-a057-42af-8a1f-590912be5460/229825ea-5fd2-40f0-bde0-048f9193a4be-dan-araya-2b11a802-ff8c-47dd-8b1b-c18a30dce0b1-certificate.pdf" target="_blank" rel="noopener noreferrer">certification</a> a while ago!), I spotted the challenge right away: JavaScript can't be compiled directly to WebAssembly the way C++ can.</p>
+        <p>So I had two options:</p>
+        <ol>
+            <li>Use the browser's JavaScript engine, where the game will run.</li>
+            <li>Package everything into a single WASM binary that includes both the game engine in C++ and the JavaScript engine, SpiderMonkey.</li>
+        </ol>
+        <p>Option 1 seemed simpler, but it involved touching a whole JS/C++ bridge of over 12,000 lines of code (thx to Claude for doing the math), so no thanks. With option 2, those lines would stay intact, and honestly it's even more interesting to compile SpiderMonkey to run inside the browser engine — it's a project with value in its own right.</p>
+        <p>So, after a few weeks of work, we have 14 patches that let you compile SpiderMonkey to WebAssembly so it runs inside the browser itself. Full-on inception. And although it was born with the goal of porting 0 A.D. to the web, this part of the project is agnostic, so you can use it if you need it for your own project. Link to the repo: <a href="https://github.com/Dan-Araya/mozjs128-wasm" target="_blank" rel="noopener noreferrer">https://github.com/Dan-Araya/mozjs128-wasm</a></p>
+        <p>Some useful technical details (I'll expand on the reasoning in an <a href="2026-12-02-decisiones-spidermonkey-wasm.html">upcoming post</a>): the compiled version is 128.13.0 ESR. It builds with Emscripten 4.0.10. It's single-threaded, no JIT, no WASI and no Intl. The resulting binary weighs about 4.8 MB and has been tested on both Chrome and Node.js.</p>
+        <p>Happy Monday!</p>
+        <p>PS: I'm sharing anyway a comparison diagram I made back then to better visualize the available architectural differences. As I said in the post, we ended up going with the option on the right ;)</p>
+        <p class="post-note">The original comparison diagram is on <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_quer%C3%ADa-migrar-age-of-empires-al-navegador-activity-7533153183720812544-dIEl" target="_blank" rel="noopener noreferrer">the LinkedIn post</a>.</p>
+        <a href="../../index.html#posts" class="prose-page__back">← Back to posts</a>
+    </main>
+</body>
+</html>

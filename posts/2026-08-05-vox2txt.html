@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vox2txt: dictado universal para agentes de IA · Dan Araya</title>
+    <meta name="description" content="Dictado offline a nivel de sistema con whisper: Alt Gr, hablas, y el texto aparece en cualquier app. Ligero, sin PyTorch, sin servidor. Publicado originalmente en LinkedIn.">
+    <link rel="canonical" href="https://dan-araya.github.io/posts/2026-08-05-vox2txt.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=dan">
+    <link rel="alternate" hreflang="es" href="2026-08-05-vox2txt.html">
+    <link rel="alternate" hreflang="en" href="../en/posts/2026-08-05-vox2txt.html">
+    <script src="../language.js"></script>
+    <script src="../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=posts">
+    <link rel="stylesheet" href="../case-study.css?v=posts">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "vox2txt: dictado universal para agentes de IA",
+        "datePublished": "2026-08-05T18:05:00+00:00",
+        "inLanguage": "es",
+        "author": {
+            "@type": "Person",
+            "name": "Dan Araya",
+            "url": "https://dan-araya.github.io/"
+        },
+        "mainEntityOfPage": "https://dan-araya.github.io/posts/2026-08-05-vox2txt.html"
+    }
+    </script>
+</head>
+<body class="case-page">
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="../index.html">Dan Araya</a>
+        <span class="workspace-path">~/portfolio/posts/<span>vox2txt.md</span></span>
+        <a class="workspace-github" href="../index.html#posts">Volver</a>
+        <a class="workspace-language" href="../en/posts/2026-08-05-vox2txt.html?lang=en" hreflang="en" lang="en">English</a>
+    </header>
+
+    <main class="prose-page" id="contenido">
+        <a href="../index.html#posts" class="prose-page__back">← Volver a posts</a>
+        <h1>vox2txt: dictado universal para agentes de IA</h1>
+        <p class="post-meta">5 de agosto de 2026 · Publicado originalmente en <a href="https://www.linkedin.com/posts/dan-araya-19672a2bb_opensource-whisper-activity-7490830419534290945-Nb_0" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+        <p>Hace dos semanas que dejé de escribir prompts, ahora solo divago.</p>
+        <p>La idea es de Andrej Karpathy: obsesionarse con el prompt perfecto está sobrevalorado y es poco eficiente. ¿Por qué? Porque los modelos suelen necesitar más contexto del que uno tiene ganas de teclear, lo mejor es recostarse o dar una caminata, activar la voz y divagar.</p>
+        <p>Pues los modelos son increíblemente buenos reconstruyendo una explicación desordenada: El problema, sus matices, las restricciones, el resultado que se busca. Procesan las ideas de forma mucho más limpia de lo que entraron. El cuello de botella solemos ser nosotros, que no queremos escribir a mano todo el contexto que necesita el modelo para resolver la tarea.</p>
+        <p>La solución de Karpathy es tan sencilla como elegante. Dice "cambia a /voice". Pero eso da por hecho una interfaz que ya tiene acceso de voz. Claro, Claude la tiene. Pero otros editores agénticos como OpenCode, la interfaz de Zed, o la misma terminal, no.</p>
+        <p>Así que, manos a la obra, construí una herramienta de dictado universal: vox2txt.</p>
+        <p>Mantienes presionado Alt Gr, hablas, sueltas la tecla, y tus palabras aparecen como texto en la ventana que tengas seleccionada, ya sea OpenCode, la terminal, Google Docs, lo que quieras. No se integra con ningún editor en específico, porque trabaja a nivel de sistema operativo. Así que funciona con cualquier app.</p>
+        <p>Dos decisiones que guiaron la ejecución:</p>
+        <ol>
+            <li><strong>Que fuera ligero.</strong> Casi todo lo que hoy existe arrastra PyTorch. vox2txt usa faster-whisper sobre CTranslate2, que no lo necesita: menos de 400 MB instalado, 142 MB de modelo, y procesa por CPU, por eso corre en cualquier equipo sin gráfica dedicada.</li>
+            <li><strong>Que fuera offline.</strong> Nada sale de tu máquina. Dictas tu código y tus ideas solo a tu equipo. Nada sale nunca a ningún servidor.</li>
+        </ol>
+        <p>Está probada de punta a punta en Fedora (Wayland) y Windows 11. X11 y KDE están soportados en el código, pero no los ha probado nadie: si usas alguno de los dos y te animas, ese es justamente el reporte que me sirve.</p>
+        <p>Es una herramienta personal, no un producto. La hice porque la necesitaba. La publico por si le sirve a alguien más.</p>
+        <div class="case-links">
+            <a href="https://github.com/Dan-Araya/vox2txt" target="_blank" rel="noopener noreferrer">Repositorio ↗</a>
+            <a href="https://x.com/karpathy/status/2079610838143623371?s=20" target="_blank" rel="noopener noreferrer">Post de Karpathy ↗</a>
+        </div>
+        <a href="../index.html#posts" class="prose-page__back">← Volver a posts</a>
+    </main>
+</body>
+</html>
