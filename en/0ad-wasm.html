@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>0 A.D. in the Browser · Dan Araya</title>
-    <meta name="description" content="A WebAssembly port of the real-time strategy game by Wildfire Games. In the desktop alpha, you can start a Mainland Tiny match against the Petra AI and issue orders through the original game interface.">
+    <meta name="description" content="A WebAssembly port of the real-time strategy game by Wildfire Games. In the preview release, you can play a full match on Mainland Tiny as the Iberians against the Gauls, controlled by the Petra AI.">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=dan">
     <link rel="alternate" hreflang="es" href="../0ad-wasm.html">
     <link rel="alternate" hreflang="en" href="0ad-wasm.html">
@@ -28,7 +28,7 @@
     <main class="prose-page" id="contenido">
         <a href="index.html#projects" class="prose-page__back">← Back to projects</a>
         <h1>0 A.D. in the Browser</h1>
-        <p>A WebAssembly port of the real-time strategy game by Wildfire Games. In the desktop alpha, you can start a Mainland Tiny match against the Petra AI and issue orders through the original game interface.</p>
+        <p>A WebAssembly port of the real-time strategy game by Wildfire Games. In the preview release, you can play a full match on Mainland Tiny as the Iberians against the Gauls, controlled by the Petra AI.</p>
         <div class="case-links">
             <a href="https://0ad.online/" class="project-play" target="_blank" rel="noopener noreferrer">Play on desktop ↗</a>
             <a href="https://github.com/Dan-Araya/0ad-wasm" target="_blank" rel="noopener noreferrer">Source code on GitHub ↗</a>
@@ -47,7 +47,9 @@
         <p>I compared state hashes from the native engine and the WebAssembly port. They matched turn by turn in two reference replays with 200 and 501 states. Two additional replays with player orders matched across all 60 states each. In the alpha served over HTTPS, I verified that a move order issued through the interface reached the engine and that its execution was recorded in the replay.</p>
         <p><a href="https://github.com/Dan-Araya/0ad-wasm/tree/main/spikes/44-opciones-alfa/evidencia" hreflang="es">Alpha evidence and regression results (Spanish)</a></p>
         <h2>Alpha scope</h2>
-        <p>The published alpha requires a desktop browser with WebGL 2. It offers one single-player preset on Mainland Tiny, with Iberians against Petra-controlled Gauls. The remaining validation is to document a full match from another computer and network and measure the time to the first accepted order with cold and warm caches.</p>
+        <p>The published alpha requires a desktop browser with WebGL 2. Conquest is the victory condition for the single-player preset.</p>
+        <p>A Chrome playtest reached the conquest result, displayed the match summary, and returned to the main menu. <a href="https://github.com/Dan-Araya/0ad-wasm/blob/main/spikes/31-mainland-jugable/validacion-alfa/INFORME.md" hreflang="es">Read the full-match report (Spanish)</a>.</p>
+        <p>The remaining validation is to document a full match from another computer and network and measure the time to the first accepted order with cold and warm caches.</p>
     </main>
 </body>
 </html>

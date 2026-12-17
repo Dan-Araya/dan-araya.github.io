@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>0 A.D. en el navegador · Dan Araya</title>
-    <meta name="description" content="Port a WebAssembly del juego de estrategia en tiempo real de Wildfire Games. En la alfa de escritorio puedes iniciar una partida de Mainland Tiny contra la IA Petra y dar órdenes desde la interfaz original del juego.">
+    <meta name="description" content="Port a WebAssembly del juego de estrategia en tiempo real de Wildfire Games. La versión preliminar permite jugar una partida completa en Mainland Tiny, al mando de los íberos contra los galos de la IA Petra.">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=dan">
     <link rel="alternate" hreflang="es" href="0ad-wasm.html">
     <link rel="alternate" hreflang="en" href="en/0ad-wasm.html">
@@ -28,7 +28,7 @@
     <main class="prose-page" id="contenido">
         <a href="index.html#projects" class="prose-page__back">← Volver a proyectos</a>
         <h1>0 A.D. en el navegador</h1>
-        <p>Port a WebAssembly del juego de estrategia en tiempo real de Wildfire Games. En la alfa de escritorio puedes iniciar una partida de Mainland Tiny contra la IA Petra y dar órdenes desde la interfaz original del juego.</p>
+        <p>Port a WebAssembly del juego de estrategia en tiempo real de Wildfire Games. La versión preliminar permite jugar una partida completa en Mainland Tiny, al mando de los íberos contra los galos de la IA Petra.</p>
         <div class="case-links">
             <a href="https://0ad.online/" class="project-play" target="_blank" rel="noopener noreferrer">Jugar en escritorio ↗</a>
             <a href="https://github.com/Dan-Araya/0ad-wasm" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a>
@@ -47,7 +47,9 @@
         <p>Comparé los hashes de estado del motor nativo con los del port a WebAssembly. Coincidieron turno a turno en dos replays de referencia con 200 y 501 estados. Dos replays adicionales con órdenes de jugador coincidieron en sus 60 estados cada uno. En la alfa servida por HTTPS, verifiqué que una orden de movimiento dada desde la interfaz llegara al motor y que su ejecución quedara registrada en el replay.</p>
         <p><a href="https://github.com/Dan-Araya/0ad-wasm/tree/main/spikes/44-opciones-alfa/evidencia" hreflang="es">Evidencia de la alfa y resultados de regresión</a></p>
         <h2>Alcance de la alfa</h2>
-        <p>La versión publicada requiere un navegador de escritorio con WebGL 2. Ofrece un preset para un jugador en Mainland Tiny, con íberos contra galos controlados por Petra. Queda por documentar una partida completa desde otro equipo y otra red, y medir el tiempo hasta la primera orden aceptada con caché fría y caliente.</p>
+        <p>La versión publicada requiere un navegador de escritorio con WebGL 2. El preset para un jugador se decide por conquista.</p>
+        <p>La prueba en Chrome llegó al desenlace por conquista, mostró el resumen y volvió al menú principal. <a href="https://github.com/Dan-Araya/0ad-wasm/blob/main/spikes/31-mainland-jugable/validacion-alfa/INFORME.md" hreflang="es">Ver el informe de la partida completa</a>.</p>
+        <p>Queda por documentar una partida completa desde otro equipo y otra red, y medir el tiempo hasta la primera orden aceptada con caché fría y caliente.</p>
     </main>
 </body>
 </html>
