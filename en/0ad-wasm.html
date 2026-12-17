@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>0 A.D. in the Browser · Dan Araya</title>
-    <meta name="description" content="A WebAssembly port of the real-time strategy game by Wildfire Games. In the preview release, you can play a full match on Mainland Tiny as the Iberians against the Gauls, controlled by the Petra AI.">
+    <meta name="description" content="A WebAssembly port of the real-time strategy game by Wildfire Games. In the preview release, you can play a full match as the Iberians against the Gauls, controlled by the Petra AI.">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=dan">
     <link rel="alternate" hreflang="es" href="../0ad-wasm.html">
     <link rel="alternate" hreflang="en" href="0ad-wasm.html">
@@ -28,14 +28,14 @@
     <main class="prose-page" id="contenido">
         <a href="index.html#projects" class="prose-page__back">← Back to projects</a>
         <h1>0 A.D. in the Browser</h1>
-        <p>A WebAssembly port of the real-time strategy game by Wildfire Games. In the preview release, you can play a full match on Mainland Tiny as the Iberians against the Gauls, controlled by the Petra AI.</p>
+        <p>A WebAssembly port of the real-time strategy game by Wildfire Games. In the preview release, you can play a full match as the Iberians against the Gauls, controlled by the Petra AI.</p>
         <div class="case-links">
             <a href="https://0ad.online/" class="project-play" target="_blank" rel="noopener noreferrer">Play on desktop ↗</a>
             <a href="https://github.com/Dan-Araya/0ad-wasm" target="_blank" rel="noopener noreferrer">Source code on GitHub ↗</a>
         </div>
         <figure>
-            <img src="../assets/0ad-wasm-gameplay.webp" width="1368" height="667" alt="Mainland Tiny match showing an Iberian civic center, a selected unit, the minimap, and the command panel">
-            <figcaption>A Mainland Tiny match in the browser. 0 A.D. interface and artwork by Wildfire Games. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+            <img src="../assets/0ad-wasm-gameplay.webp" width="1368" height="667" alt="A selected unit in front of an Iberian civic center, with the minimap and command panel visible">
+            <figcaption>A 0 A.D. match in the browser. 0 A.D. interface and artwork by Wildfire Games. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
         </figure>
         <h2>From the native engine to the browser</h2>
         <p>I built Pyrogenesis, the C++ engine behind 0 A.D., with Emscripten. I also ported SpiderMonkey 128 ESR so the original interface, simulation, and Petra AI scripts could run in the browser. I adapted rendering to WebGL 2 and packaged the game assets into groups that the browser downloads over HTTP and can reuse from its cache.</p>
@@ -47,7 +47,7 @@
         <p>I compared state hashes from the native engine and the WebAssembly port. They matched turn by turn in two reference replays with 200 and 501 states. Two additional replays with player orders matched across all 60 states each. In the alpha served over HTTPS, I verified that a move order issued through the interface reached the engine and that its execution was recorded in the replay.</p>
         <p><a href="https://github.com/Dan-Araya/0ad-wasm/tree/main/spikes/44-opciones-alfa/evidencia" hreflang="es">Alpha evidence and regression results (Spanish)</a></p>
         <h2>Alpha scope</h2>
-        <p>The published alpha requires a desktop browser with WebGL 2. Conquest is the victory condition for the single-player preset.</p>
+        <p>The published alpha requires a desktop browser with WebGL 2. The single-player match is won by conquest.</p>
         <p>A Chrome playtest reached the conquest result, displayed the match summary, and returned to the main menu. <a href="https://github.com/Dan-Araya/0ad-wasm/blob/main/spikes/31-mainland-jugable/validacion-alfa/INFORME.md" hreflang="es">Read the full-match report (Spanish)</a>.</p>
         <p>The remaining validation is to document a full match from another computer and network and measure the time to the first accepted order with cold and warm caches.</p>
     </main>

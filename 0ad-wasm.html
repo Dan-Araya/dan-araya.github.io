@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>0 A.D. en el navegador · Dan Araya</title>
-    <meta name="description" content="Port a WebAssembly del juego de estrategia en tiempo real de Wildfire Games. La versión preliminar permite jugar una partida completa en Mainland Tiny, al mando de los íberos contra los galos de la IA Petra.">
+    <meta name="description" content="Port a WebAssembly del juego de estrategia en tiempo real de Wildfire Games. La versión preliminar permite jugar una partida completa al mando de los íberos contra los galos, controlados por la IA Petra.">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=dan">
     <link rel="alternate" hreflang="es" href="0ad-wasm.html">
     <link rel="alternate" hreflang="en" href="en/0ad-wasm.html">
@@ -28,14 +28,14 @@
     <main class="prose-page" id="contenido">
         <a href="index.html#projects" class="prose-page__back">← Volver a proyectos</a>
         <h1>0 A.D. en el navegador</h1>
-        <p>Port a WebAssembly del juego de estrategia en tiempo real de Wildfire Games. La versión preliminar permite jugar una partida completa en Mainland Tiny, al mando de los íberos contra los galos de la IA Petra.</p>
+        <p>Port a WebAssembly del juego de estrategia en tiempo real de Wildfire Games. La versión preliminar permite jugar una partida completa al mando de los íberos contra los galos, controlados por la IA Petra.</p>
         <div class="case-links">
             <a href="https://0ad.online/" class="project-play" target="_blank" rel="noopener noreferrer">Jugar en escritorio ↗</a>
             <a href="https://github.com/Dan-Araya/0ad-wasm" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a>
         </div>
         <figure>
-            <img src="assets/0ad-wasm-gameplay.webp" width="1368" height="667" alt="Partida de Mainland Tiny con un centro cívico íbero, una unidad seleccionada, el minimapa y el panel de órdenes">
-            <figcaption>Una partida de Mainland Tiny en el navegador. Interfaz y arte de 0 A.D. por Wildfire Games. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+            <img src="assets/0ad-wasm-gameplay.webp" width="1368" height="667" alt="Una unidad seleccionada frente a un centro cívico íbero, con el minimapa y el panel de órdenes visibles">
+            <figcaption>Una partida de 0 A.D. en el navegador. Interfaz y arte de 0 A.D. por Wildfire Games. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
         </figure>
         <h2>Del motor nativo al navegador</h2>
         <p>Compilé Pyrogenesis, el motor C++ de 0 A.D., con Emscripten. También porté SpiderMonkey 128 ESR para ejecutar los scripts originales de la interfaz, la simulación y la IA Petra dentro del navegador. Adapté el renderizado a WebGL 2 y empaqueté los recursos del juego en grupos que el navegador descarga por HTTP y puede reutilizar desde la caché.</p>
@@ -47,7 +47,7 @@
         <p>Comparé los hashes de estado del motor nativo con los del port a WebAssembly. Coincidieron turno a turno en dos replays de referencia con 200 y 501 estados. Dos replays adicionales con órdenes de jugador coincidieron en sus 60 estados cada uno. En la alfa servida por HTTPS, verifiqué que una orden de movimiento dada desde la interfaz llegara al motor y que su ejecución quedara registrada en el replay.</p>
         <p><a href="https://github.com/Dan-Araya/0ad-wasm/tree/main/spikes/44-opciones-alfa/evidencia" hreflang="es">Evidencia de la alfa y resultados de regresión</a></p>
         <h2>Alcance de la alfa</h2>
-        <p>La versión publicada requiere un navegador de escritorio con WebGL 2. El preset para un jugador se decide por conquista.</p>
+        <p>La versión publicada requiere un navegador de escritorio con WebGL 2. La partida es para un jugador y se gana por conquista.</p>
         <p>La prueba en Chrome llegó al desenlace por conquista, mostró el resumen y volvió al menú principal. <a href="https://github.com/Dan-Araya/0ad-wasm/blob/main/spikes/31-mainland-jugable/validacion-alfa/INFORME.md" hreflang="es">Ver el informe de la partida completa</a>.</p>
         <p>Queda por documentar una partida completa desde otro equipo y otra red, y medir el tiempo hasta la primera orden aceptada con caché fría y caliente.</p>
     </main>
