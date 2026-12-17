@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=posts">
+    <link rel="stylesheet" href="../styles.css?v=0ad">
 </head>
 <body class="portfolio-page">
     <a class="skip-link" href="#terminal-output">Skip to content</a>
@@ -53,6 +53,7 @@
                     <div class="project-index">
                         <h2 class="shell-command"><span aria-hidden="true">$</span> ls projects/</h2>
                         <ul>
+                            <li><a href="0ad-wasm.html">0ad-wasm</a><span>WebAssembly port of 0 A.D. with a playable desktop alpha</span></li>
                             <li><a href="https://github.com/Dan-Araya/mozjs128-wasm">mozjs128-wasm</a><span>SpiderMonkey 128 ESR port to WebAssembly</span></li>
                             <li><a href="terral.html">terral</a><span>Logistic regression to estimate the onset of the terral (a local Elqui wind ignored by the major weather models) fed with live CEAZA data</span></li>
                             <li><a href="proyecto.html">btc-arbitraje</a><span>Serverless data pipeline on AWS for BTC arbitrage analysis</span></li>
@@ -65,6 +66,29 @@
                 <div class="section-inner">
                     <h2 class="projects__heading">Projects</h2>
                     <div class="projects__list">
+                        <article class="project-card">
+                            <div class="project-card__body">
+                                <h3 class="project-card__title"><a href="0ad-wasm.html">0 A.D. in the Browser</a></h3>
+                                <p class="project-card__description">A WebAssembly port of the real-time strategy game by Wildfire Games. In the desktop alpha, you can start a Mainland Tiny match against the Petra AI and issue orders through the original game interface.</p>
+                                <div class="project-card__tags">
+                                    <span class="tag">WebAssembly</span>
+                                    <span class="tag">C++</span>
+                                    <span class="tag">Emscripten</span>
+                                    <span class="tag">WebGL 2</span>
+                                </div>
+                                <div class="project-card__links">
+                                    <a href="https://0ad.online/" class="project-card__link project-play" target="_blank" rel="noopener noreferrer">Play on desktop</a>
+                                    <a href="0ad-wasm.html" class="project-card__link">Read the technical case study</a>
+                                    <a href="https://github.com/Dan-Araya/0ad-wasm" class="project-card__link" target="_blank" rel="noopener noreferrer">Source code on GitHub</a>
+                                </div>
+                            </div>
+                            <details class="project-preview">
+                                <summary>View gameplay screenshot</summary>
+                                <a class="project-card__preview" href="0ad-wasm.html">
+                                    <img class="project-card__thumbnail" src="../assets/0ad-wasm-gameplay.webp" alt="Mainland Tiny match showing an Iberian civic center, a selected unit, the minimap, and the command panel" loading="lazy" width="1368" height="667">
+                                </a>
+                            </details>
+                        </article>
                         <article class="project-card">
                             <div class="project-card__body">
                                 <h3 class="project-card__title"><a href="https://github.com/Dan-Araya/mozjs128-wasm">SpiderMonkey 128 ESR port to WebAssembly</a></h3>

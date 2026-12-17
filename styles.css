@@ -316,7 +316,7 @@ strong { color: var(--accent); font-weight: 600; }
 .contact__field textarea { resize: vertical; }
 .contact__honeypot { display: none; }
 
-.contact__submit, .terminal-command button {
+.contact__submit, .terminal-command button, .project-play {
     justify-self: start;
     border: 1px solid var(--border);
     border-radius: 0;
@@ -326,10 +326,14 @@ strong { color: var(--accent); font-weight: 600; }
     cursor: pointer;
 }
 
-.contact__submit:hover, .terminal-command button:hover {
+.contact__submit:hover, .terminal-command button:hover, .project-play:hover {
     background: var(--surface-raised);
     color: var(--accent);
 }
+
+.project-play { text-decoration: none; }
+
+.project-card__links:has(.project-play), .case-links:has(.project-play) { align-items: center; }
 
 .terminal-command {
     grid-area: prompt;

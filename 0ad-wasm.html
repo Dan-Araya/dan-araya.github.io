@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0 A.D. en el navegador · Dan Araya</title>
+    <meta name="description" content="Port a WebAssembly del juego de estrategia en tiempo real de Wildfire Games. En la alfa de escritorio puedes iniciar una partida de Mainland Tiny contra la IA Petra y dar órdenes desde la interfaz original del juego.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=dan">
+    <link rel="alternate" hreflang="es" href="0ad-wasm.html">
+    <link rel="alternate" hreflang="en" href="en/0ad-wasm.html">
+    <script src="language.js"></script>
+    <script src="theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=0ad">
+    <link rel="stylesheet" href="case-study.css?v=tui">
+</head>
+<body class="case-page">
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="index.html#projects">Dan Araya</a>
+        <span class="workspace-path">~/portfolio/proyectos/<span>0ad-wasm.md</span></span>
+        <a class="workspace-github" href="index.html#projects">Volver</a>
+        <a class="workspace-language" href="en/0ad-wasm.html?lang=en" hreflang="en" lang="en">English</a>
+    </header>
+
+    <main class="prose-page" id="contenido">
+        <a href="index.html#projects" class="prose-page__back">← Volver a proyectos</a>
+        <h1>0 A.D. en el navegador</h1>
+        <p>Port a WebAssembly del juego de estrategia en tiempo real de Wildfire Games. En la alfa de escritorio puedes iniciar una partida de Mainland Tiny contra la IA Petra y dar órdenes desde la interfaz original del juego.</p>
+        <div class="case-links">
+            <a href="https://0ad.online/" class="project-play" target="_blank" rel="noopener noreferrer">Jugar en escritorio ↗</a>
+            <a href="https://github.com/Dan-Araya/0ad-wasm" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a>
+        </div>
+        <figure>
+            <img src="assets/0ad-wasm-gameplay.webp" width="1368" height="667" alt="Partida de Mainland Tiny con un centro cívico íbero, una unidad seleccionada, el minimapa y el panel de órdenes">
+            <figcaption>Una partida de Mainland Tiny en el navegador. Interfaz y arte de 0 A.D. por Wildfire Games. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+        </figure>
+        <h2>Del motor nativo al navegador</h2>
+        <p>Compilé Pyrogenesis, el motor C++ de 0 A.D., con Emscripten. También porté SpiderMonkey 128 ESR para ejecutar los scripts originales de la interfaz, la simulación y la IA Petra dentro del navegador. Adapté el renderizado a WebGL 2 y empaqueté los recursos del juego en grupos que el navegador descarga por HTTP y puede reutilizar desde la caché.</p>
+        <div class="case-links">
+            <a href="https://github.com/Dan-Araya/mozjs128-wasm">SpiderMonkey 128 ESR para WebAssembly</a>
+            <a href="moz128-test-julia/" hreflang="es">Demo interactiva de SpiderMonkey</a>
+        </div>
+        <h2>Determinismo de la simulación</h2>
+        <p>Comparé los hashes de estado del motor nativo con los del port a WebAssembly. Coincidieron turno a turno en dos replays de referencia con 200 y 501 estados. Dos replays adicionales con órdenes de jugador coincidieron en sus 60 estados cada uno. En la alfa servida por HTTPS, verifiqué que una orden de movimiento dada desde la interfaz llegara al motor y que su ejecución quedara registrada en el replay.</p>
+        <p><a href="https://github.com/Dan-Araya/0ad-wasm/tree/main/spikes/44-opciones-alfa/evidencia" hreflang="es">Evidencia de la alfa y resultados de regresión</a></p>
+        <h2>Alcance de la alfa</h2>
+        <p>La versión publicada requiere un navegador de escritorio con WebGL 2. Ofrece un preset para un jugador en Mainland Tiny, con íberos contra galos controlados por Petra. Queda por documentar una partida completa desde otro equipo y otra red, y medir el tiempo hasta la primera orden aceptada con caché fría y caliente.</p>
+    </main>
+</body>
+</html>

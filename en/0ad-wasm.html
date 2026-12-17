@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0 A.D. in the Browser · Dan Araya</title>
+    <meta name="description" content="A WebAssembly port of the real-time strategy game by Wildfire Games. In the desktop alpha, you can start a Mainland Tiny match against the Petra AI and issue orders through the original game interface.">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=dan">
+    <link rel="alternate" hreflang="es" href="../0ad-wasm.html">
+    <link rel="alternate" hreflang="en" href="0ad-wasm.html">
+    <script src="../language.js"></script>
+    <script src="../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=0ad">
+    <link rel="stylesheet" href="../case-study.css?v=tui">
+</head>
+<body class="case-page">
+    <a class="skip-link" href="#contenido">Skip to content</a>
+    <header class="workspace-header">
+        <a class="workspace-brand" href="index.html#projects">Dan Araya</a>
+        <span class="workspace-path">~/portfolio/projects/<span>0ad-wasm.md</span></span>
+        <a class="workspace-github" href="index.html#projects">Back</a>
+        <a class="workspace-language" href="../0ad-wasm.html?lang=es" hreflang="es" lang="es">Español</a>
+    </header>
+
+    <main class="prose-page" id="contenido">
+        <a href="index.html#projects" class="prose-page__back">← Back to projects</a>
+        <h1>0 A.D. in the Browser</h1>
+        <p>A WebAssembly port of the real-time strategy game by Wildfire Games. In the desktop alpha, you can start a Mainland Tiny match against the Petra AI and issue orders through the original game interface.</p>
+        <div class="case-links">
+            <a href="https://0ad.online/" class="project-play" target="_blank" rel="noopener noreferrer">Play on desktop ↗</a>
+            <a href="https://github.com/Dan-Araya/0ad-wasm" target="_blank" rel="noopener noreferrer">Source code on GitHub ↗</a>
+        </div>
+        <figure>
+            <img src="../assets/0ad-wasm-gameplay.webp" width="1368" height="667" alt="Mainland Tiny match showing an Iberian civic center, a selected unit, the minimap, and the command panel">
+            <figcaption>A Mainland Tiny match in the browser. 0 A.D. interface and artwork by Wildfire Games. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+        </figure>
+        <h2>From the native engine to the browser</h2>
+        <p>I built Pyrogenesis, the C++ engine behind 0 A.D., with Emscripten. I also ported SpiderMonkey 128 ESR so the original interface, simulation, and Petra AI scripts could run in the browser. I adapted rendering to WebGL 2 and packaged the game assets into groups that the browser downloads over HTTP and can reuse from its cache.</p>
+        <div class="case-links">
+            <a href="https://github.com/Dan-Araya/mozjs128-wasm">SpiderMonkey 128 ESR for WebAssembly</a>
+            <a href="../moz128-test-julia/" hreflang="es">Interactive SpiderMonkey demo (Spanish)</a>
+        </div>
+        <h2>Verifying simulation determinism</h2>
+        <p>I compared state hashes from the native engine and the WebAssembly port. They matched turn by turn in two reference replays with 200 and 501 states. Two additional replays with player orders matched across all 60 states each. In the alpha served over HTTPS, I verified that a move order issued through the interface reached the engine and that its execution was recorded in the replay.</p>
+        <p><a href="https://github.com/Dan-Araya/0ad-wasm/tree/main/spikes/44-opciones-alfa/evidencia" hreflang="es">Alpha evidence and regression results (Spanish)</a></p>
+        <h2>Alpha scope</h2>
+        <p>The published alpha requires a desktop browser with WebGL 2. It offers one single-player preset on Mainland Tiny, with Iberians against Petra-controlled Gauls. The remaining validation is to document a full match from another computer and network and measure the time to the first accepted order with cold and warm caches.</p>
+    </main>
+</body>
+</html>
